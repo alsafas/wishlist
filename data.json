@@ -536,20 +536,6 @@
       "imgNote": ""
     },
     {
-      "id": "kayali-freedom-musk-latte",
-      "category": "makeup",
-      "name": "KAYALI Freedom Musk Latte | 41 Eau de Parfum",
-      "store": "Sephora Canada",
-      "price": 203,
-      "want": 0,
-      "variant": "100 mL",
-      "img": "assets/kayali-freedom-musk-latte.jpg",
-      "url": "https://www.sephora.com/ca/en/product/freedom-musk-latte-41-eau-de-parfum-P524759?skuId=2952901",
-      "gtk": "Bergamot, café latte and chocolate musk, inspired by a first sip of your favourite latte; only a few left.",
-      "note": "",
-      "addedSeq": 45
-    },
-    {
       "id": "billie-eilish-perfume",
       "category": "makeup",
       "name": "Billie Eilish Eilish Eau de Parfum",
