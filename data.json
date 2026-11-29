@@ -1135,6 +1135,21 @@
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/710R86QLwGL._AC_SL1500_.jpg",
       "added": true,
       "addedSeq": 1080
+    },
+    {
+      "id": "custom-1795920737939",
+      "name": "Makeup eraser - 7 Day Set",
+      "store": "Makeuperaser",
+      "price": 41,
+      "want": 4,
+      "variant": "any colour",
+      "category": "makeup",
+      "note": "",
+      "imgNote": "",
+      "url": "https://makeuperaser.com/products/dockside-days-7-day-set",
+      "img": "https://makeuperaser.com/cdn/shop/files/ZUDYZT3Q.jpg?v=1779153133&width=1646",
+      "added": true,
+      "addedSeq": 1081
     }
   ],
   "giftCards": [
