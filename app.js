@@ -180,13 +180,67 @@ var currentView = 'wishlist';
       var activeRange = 'all';
       var activeCategory = 'all';
       var activeSet = null;
+      var showReceived = false;
       var managing = false;
+
+      /* ---------- block order: the sections in Shahd view can be moved up and down ----------
+         Two groups, because the page has two parents for them: the sections
+         above the list (sizes, handmade and the vibe, vibe board) live
+         directly under .wrap, and the sections below the list (gift cards,
+         little foods, add and share) live inside main. The order is saved
+         with every other edit, so it publishes to GitHub the same way. */
+      var BLOCK_DEFAULTS = { top:['sizes','love','vibe'], main:['giftcards','foods','panels'] };
+      function normalizeBlockOrder(src){
+        var out = {};
+        Object.keys(BLOCK_DEFAULTS).forEach(function(g){
+          var arr = (src && Array.isArray(src[g])) ? src[g].filter(function(id){ return BLOCK_DEFAULTS[g].indexOf(id) !== -1; }) : [];
+          BLOCK_DEFAULTS[g].forEach(function(id){ if (arr.indexOf(id) === -1) arr.push(id); });
+          out[g] = arr;
+        });
+        return out;
+      }
+      var blockOrder = normalizeBlockOrder(data.blockOrder);
+      function blockEl(id){ return document.querySelector('[data-block="' + id + '"]'); }
+      function applyBlockOrder(){
+        var fb = document.querySelector('.filterbar');
+        (blockOrder.top || []).forEach(function(id){
+          var el = blockEl(id);
+          if (el && fb && fb.parentNode) fb.parentNode.insertBefore(el, fb);
+        });
+        var mainEl = document.querySelector('main');
+        (blockOrder.main || []).forEach(function(id){
+          var el = blockEl(id);
+          if (el && mainEl) mainEl.appendChild(el);
+        });
+      }
+      function blockGroupOf(id){
+        if (blockOrder.top && blockOrder.top.indexOf(id) !== -1) return 'top';
+        if (blockOrder.main && blockOrder.main.indexOf(id) !== -1) return 'main';
+        return null;
+      }
+      function moveBlock(id, dir){
+        var g = blockGroupOf(id);
+        if (!g) return;
+        var order = blockOrder[g];
+        var i = order.indexOf(id);
+        var j = i + dir;
+        if (i < 0 || j < 0 || j >= order.length) return;
+        order[i] = order[j];
+        order[j] = id;
+        applyBlockOrder();
+        persist();
+      }
 
       function money(p){ return '$' + p.toFixed(2); }
       function currencyOf(it){ return (it && it.currency) || (it && it.id && it.id.indexOf('javvy-') === 0 ? 'USD' : 'CAD'); }
       function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
       function byId(id){ for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
       function activeItems(){ return items.filter(function(it){ return !it.received; }); }
+      function receivedItems(){ return items.filter(function(it){ return it.received; }); }
+      /* The grid shows either the wishlist or the received items, never both.
+         The Received tab switches the pool; the price and type tabs only
+         ever filter the pool they are looking at. */
+      function gridPool(){ return showReceived ? receivedItems() : activeItems(); }
 
       /* ---------- saved edits: kept in this browser so they survive closing the page ---------- */
       var STORE_KEY = 'shahd-wishlist-github-v1';
@@ -213,6 +267,7 @@ var currentView = 'wishlist';
           document.querySelectorAll('#brandChips .chip-name').forEach(function(s){ brands.push(s.textContent.trim()); });
           localStorage.setItem(STORE_KEY, JSON.stringify({
             items: items, giftCards: giftCards, foods: foods, sizeBlocks: sizeBlocks, vibeImages: vibeImages,
+            blockOrder: blockOrder,
             removedSeeded: Object.keys(seededIds).filter(function(id){ return !byId(id); }),
             texts: texts, brands: brands
           }));
@@ -246,6 +301,7 @@ var currentView = 'wishlist';
         if (Array.isArray(s.foods)) foods = s.foods;
         if (Array.isArray(s.sizeBlocks)) sizeBlocks = s.sizeBlocks;
         if (Array.isArray(s.vibeImages)) vibeImages = s.vibeImages;
+        if (s.blockOrder) blockOrder = normalizeBlockOrder(s.blockOrder);
         if (s.texts){
           document.querySelectorAll('[data-edit]').forEach(function(el){
             var k = el.getAttribute('data-edit');
@@ -265,6 +321,7 @@ var currentView = 'wishlist';
         }
       }
       loadSaved();
+      applyBlockOrder();
       /* A saved copy in this browser can carry addedSeq numbers from an older
          build, when they were just positions in the list above, and those do
          not match the real order items were added. Seeded items always take
@@ -297,7 +354,7 @@ var currentView = 'wishlist';
       function hideUndo(){ document.getElementById('undoToast').classList.remove('show'); undoState = null; clearTimeout(undoTimer); }
       document.getElementById('undoBtn').addEventListener('click', function(){
         if (undoState) undoState();
-        hideUndo(); render(); renderReceived(); renderGiftCards(); renderFoods(); renderVibe(); renderSpecs(); persist();
+        hideUndo(); render(); renderGiftCards(); renderFoods(); renderVibe(); renderSpecs(); persist();
       });
 
       function removeItem(id){
@@ -305,7 +362,7 @@ var currentView = 'wishlist';
         for (var i = 0; i < items.length; i++) if (items[i].id === id) idx = i;
         if (idx < 0) return;
         var removed = items.splice(idx, 1)[0];
-        render(); renderReceived(); persist();
+        render(); persist();
         showUndo('Removed \u201C' + removed.name + '\u201D.', function(){ items.splice(Math.min(idx, items.length), 0, removed); });
       }
       function removeGiftCard(idx){
@@ -387,28 +444,36 @@ var currentView = 'wishlist';
         readPhotoChoice(pc, e.target, function(photo){
           it.img = photo.img;
           it.imgNote = photo.imgNote;
-          closeEdit(); render(); renderReceived(); persist();
+          closeEdit(); render(); persist();
         });
       });
 
       /* ---------- rendering ---------- */
       function renderTabs(){
         var t = document.getElementById('tabs'); t.innerHTML = '';
+        var pool = gridPool();
         RANGES.forEach(function(r){
-          var n = activeItems().filter(function(it){ return r.test(it.price) && (activeCategory === 'all' || itemCat(it) === activeCategory) && (!activeSet || setOf(it) === activeSet); }).length;
+          var n = pool.filter(function(it){ return r.test(it.price) && (activeCategory === 'all' || itemCat(it) === activeCategory) && (!activeSet || setOf(it) === activeSet); }).length;
           var b = document.createElement('button');
           b.className = 'tab'; b.setAttribute('role','tab');
-          b.setAttribute('aria-selected', r.id === activeRange ? 'true' : 'false');
+          b.setAttribute('aria-selected', (!showReceived && r.id === activeRange) ? 'true' : 'false');
           b.innerHTML = esc(r.label) + '<span class="count">' + n + '</span>';
-          b.addEventListener('click', function(){ activeRange = r.id; render(); });
+          b.addEventListener('click', function(){ showReceived = false; activeRange = r.id; render(); });
           t.appendChild(b);
         });
+        var recvCount = items.filter(function(it){ return it.received && (activeCategory === 'all' || itemCat(it) === activeCategory) && (!activeSet || setOf(it) === activeSet); }).length;
+        var rb = document.createElement('button');
+        rb.className = 'tab received-tab'; rb.setAttribute('role','tab');
+        rb.setAttribute('aria-selected', showReceived ? 'true' : 'false');
+        rb.innerHTML = 'Received<span class="count">' + recvCount + '</span>';
+        rb.addEventListener('click', function(){ showReceived = true; activeRange = 'all'; activeSet = null; render(); });
+        t.appendChild(rb);
         renderCatTabs();
       }
       function renderCatTabs(){
         var el = document.getElementById('catTabs'); if (!el) return; el.innerHTML = '';
         CATEGORIES.forEach(function(c){
-          var n = c.id === 'all' ? activeItems().filter(function(it){ var r = RANGES.filter(function(x){ return x.id === activeRange; })[0]; return r.test(it.price) && (!activeSet || setOf(it) === activeSet); }).length : activeItems().filter(function(it){ var r = RANGES.filter(function(x){ return x.id === activeRange; })[0]; return itemCat(it) === c.id && r.test(it.price) && (!activeSet || setOf(it) === activeSet); }).length;
+          var n = c.id === 'all' ? gridPool().filter(function(it){ var r = RANGES.filter(function(x){ return x.id === activeRange; })[0]; return r.test(it.price) && (!activeSet || setOf(it) === activeSet); }).length : gridPool().filter(function(it){ var r = RANGES.filter(function(x){ return x.id === activeRange; })[0]; return itemCat(it) === c.id && r.test(it.price) && (!activeSet || setOf(it) === activeSet); }).length;
           if (c.id !== 'all' && n === 0 && c.id !== activeCategory) return;
           var b = document.createElement('button');
           b.className = 'tab'; b.setAttribute('role','tab');
@@ -429,6 +494,9 @@ var currentView = 'wishlist';
       function openDetail(id){
         var it = byId(id); if (!it) return;
         detailWant = it.want;
+        /* Editing lives in Manage mode and Shahd view only. In the normal
+           view the panel is read-only: it shows the item, nothing editable. */
+        var canEdit = managing || isShahd();
         var photo = it.img
           ? '<div class="detail-photo"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" /></div>'
           : '<div class="detail-photo noimg photo-note"><span>' + esc(photoNoteText(it)) + '</span></div>';
@@ -440,7 +508,7 @@ var currentView = 'wishlist';
         var html = photo + '<div class="detail-body">' +
           '<div class="detail-meta"><span class="chip cat">' + esc(catLabel(itemCat(it))) + '</span>' + (it.store ? '<span class="chip">' + esc(it.store) + '</span>' : '') + (it.added ? '<span class="chip alt">Added by Shahd</span>' : '') + (it.received ? '<span class="chip received-badge">Received</span>' : '') + setTagHTML(it, 'detail-set-tag') + '</div>' +
           '<h2 id="detailTitle"' + (it.received ? ' class="detail-title-received"' : '') + ' style="font-size:1.9rem;line-height:1.1;">' + esc(it.name) + '</h2>' +
-          '<p class="sub" style="margin:6px 0 4px;">Edit anything here and save. Your changes stay saved in this browser.</p>' +
+          (canEdit ? '<p class="sub" style="margin:6px 0 4px;">Edit anything here and save. Your changes stay saved in this browser.</p>' : '<p class="sub" style="margin:6px 0 4px;">Here is the item as it is on the list.</p>') +
           '<form id="detailForm">' +
           '<label class="f">Item name<input name="name" required value="' + esc(it.name) + '" /></label>' +
           '<div class="row">' +
@@ -476,14 +544,31 @@ var currentView = 'wishlist';
                 '<label class="f" style="margin-bottom:0;">Note to show instead of a photo<input name="imgNote" type="text" placeholder="Shown when there is no photo" /></label>' +
               '</div>' +
             '</div></div>' +
-          '<label class="received-check"><input type="checkbox" id="detailReceived"' + (it.received ? ' checked' : '') + ' /><span class="rc-text"><strong>Received</strong><span>Tick this once it has been given to me. It crosses off the wishlist and moves to the Received section, not deleted.</span></span></label>' +
+          '<label class="received-check"><input type="checkbox" id="detailReceived"' + (it.received ? ' checked' : '') + ' /><span class="rc-text"><strong>Received</strong><span>Tick this once it has been given to me. It crosses off the wishlist and moves to the Received tab, not deleted.</span></span></label>' +
           '<div class="detail-buy"><button type="submit" class="btn detail-save-btn">Save changes</button>' + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">Buy this at ' + esc(it.store || 'the store') + '</a>' : '') + '<button type="button" class="btn detail-delete-btn" id="detailDeleteBtn">Delete this item</button><button type="button" class="btn ghost" id="detailCloseBtn" style="width:auto;margin-top:0;">Close</button></div>' +
           '</form></div>';
         document.getElementById('detailContent').innerHTML = html;
+        if (!canEdit){
+          /* Normal view: swap the whole edit form for plain text, so nothing
+             in the panel can be edited, including the description. */
+          var df = document.getElementById('detailForm');
+          if (df){
+            df.outerHTML =
+              '<p class="detail-price">' + money(it.price) + ' <small>' + esc(currencyOf(it)) + '</small></p>' +
+              '<div class="want">' + hearts(it.want) + '<span class="wlabel">' + esc(WANT_LABELS[it.want] || '') + '</span></div>' +
+              (it.variant ? '<div class="detail-section"><h3>The exact one I want</h3><p>' + esc(it.variant) + '</p></div>' : '') +
+              (it.note ? '<div class="detail-section detail-feel"><h3>How I feel about it</h3><p>' + esc(it.note) + '</p></div>' : '') +
+              ((it.gtk || it.url) ? '<div class="detail-section"><h3>Good to know</h3>' + (it.gtk ? '<p>' + esc(it.gtk) + '</p>' : '') + (it.url ? '<p style="margin-top:8px;"><a href="' + esc(it.url) + '" target="_blank" rel="noopener">Buy this at ' + esc(it.store || 'the store') + '</a></p>' : '') + '</div>' : '') +
+              '<div class="detail-buy">' + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">Buy this at ' + esc(it.store || 'the store') + '</a>' : '') + '<button type="button" class="btn ghost" id="detailCloseBtn" style="width:auto;margin-top:0;">Close</button></div>' +
+              '<p class="fineprint">To change anything, turn on Manage or open Shahd view.</p>';
+          }
+        }
         document.getElementById('detailOverlay').classList.add('open');
         lockBodyScroll();
-        var dpc = document.querySelector('#detailContent [data-photo-choice]');
-        if (dpc) initPhotoChoice(dpc, it);
+        if (canEdit){
+          var dpc = document.querySelector('#detailContent [data-photo-choice]');
+          if (dpc) initPhotoChoice(dpc, it);
+        }
         var dimg = document.querySelector('#detailContent .detail-photo img');
         if (dimg) dimg.addEventListener('error', function(){
           var wrap = dimg.closest('.detail-photo'); if (!wrap) return;
@@ -498,12 +583,13 @@ var currentView = 'wishlist';
           hel.querySelectorAll('.hbtn').forEach(function(b){ b.addEventListener('click', function(){ detailWant = parseInt(b.getAttribute('data-w'), 10); paintDetailHearts(); }); });
           document.getElementById('detailWantText').textContent = detailWant + '/5 \u00b7 ' + (WANT_LABELS[detailWant] || '');
         }
-        paintDetailHearts();
+        if (canEdit) paintDetailHearts();
         var dst = document.querySelector('.detail-set-tag');
         if (dst) dst.addEventListener('click', function(){
           var sid = dst.getAttribute('data-set');
           if (!sid) return;
           activeSet = sid;
+          showReceived = false;
           activeRange = 'all';
           activeCategory = 'all';
           closeDetail();
@@ -511,6 +597,11 @@ var currentView = 'wishlist';
           var g = document.getElementById('grid');
           if (g) g.scrollIntoView({ behavior:'smooth', block:'start' });
         });
+        if (!canEdit){
+          var cb0 = document.getElementById('detailCloseBtn'); if (cb0) cb0.addEventListener('click', closeDetail);
+          var c0 = document.getElementById('detailClose'); if (c0) c0.focus();
+          return;
+        }
         var dform = document.getElementById('detailForm');
         dform.addEventListener('submit', function(e){
           e.preventDefault();
@@ -528,13 +619,13 @@ var currentView = 'wishlist';
           readPhotoChoice(dpc2, dform, function(photo){
             it.img = photo.img;
             it.imgNote = photo.imgNote;
-            closeDetail(); render(); renderReceived(); persist();
+            closeDetail(); render(); persist();
           });
         });
         var rcCheck = document.getElementById('detailReceived');
         if (rcCheck) rcCheck.addEventListener('change', function(){
           it.received = rcCheck.checked;
-          persist(); render(); renderReceived();
+          persist(); render();
           var dt = document.getElementById('detailTitle'); if (dt) dt.classList.toggle('detail-title-received', rcCheck.checked);
         });
         var delBtn = document.getElementById('detailDeleteBtn');
@@ -570,10 +661,11 @@ var currentView = 'wishlist';
          used when an image link fails to load. */
       function photoNoteText(it){ return (it && it.imgNote ? String(it.imgNote).trim() : '') || 'No photo yet'; }
       function photoHTML(it){
+        var viewLabel = (managing || isShahd()) ? 'View and edit ' : 'View details for ';
         if (it.img){
-          return '<button type="button" class="photo detail-open" data-id="' + esc(it.id) + '" aria-label="View and edit ' + esc(it.name) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy" /></button>';
+          return '<button type="button" class="photo detail-open" data-id="' + esc(it.id) + '" aria-label="' + viewLabel + esc(it.name) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy" /></button>';
         }
-        return '<button type="button" class="photo noimg photo-note detail-open" data-id="' + esc(it.id) + '" aria-label="View and edit ' + esc(it.name) + '"><span>' + esc(photoNoteText(it)) + '</span></button>';
+        return '<button type="button" class="photo noimg photo-note detail-open" data-id="' + esc(it.id) + '" aria-label="' + viewLabel + esc(it.name) + '"><span>' + esc(photoNoteText(it)) + '</span></button>';
       }
       function bindPhotoErrors(scope){
         if (!scope) return;
@@ -590,7 +682,7 @@ var currentView = 'wishlist';
       function render(){
         renderTabs();
         var range = RANGES.filter(function(r){ return r.id === activeRange; })[0];
-        var list = sorted(activeItems().filter(function(it){ return range.test(it.price) && (activeCategory === 'all' || itemCat(it) === activeCategory) && (!activeSet || setOf(it) === activeSet); }));
+        var list = sorted(gridPool().filter(function(it){ return range.test(it.price) && (activeCategory === 'all' || itemCat(it) === activeCategory) && (!activeSet || setOf(it) === activeSet); }));
         var sfb = document.getElementById('setFilterBar');
         var sfn = document.getElementById('setFilterName');
         if (sfb && sfn){
@@ -603,7 +695,7 @@ var currentView = 'wishlist';
         }
         var grid = document.getElementById('grid'); grid.innerHTML = '';
         list.forEach(function(it){
-          var card = document.createElement('article'); card.className = 'card is-clickable'; card.setAttribute('data-card-id', it.id); card.setAttribute('title', 'Tap to view and edit');
+          var card = document.createElement('article'); card.className = 'card is-clickable'; card.setAttribute('data-card-id', it.id); card.setAttribute('title', (managing || isShahd()) ? 'Tap to view and edit' : 'Tap to view details');
           var photo = photoHTML(it);
           var buy = it.url
             ? '<div class="buy"><a href="' + esc(it.url) + '" target="_blank" rel="noopener">Buy this at ' + esc(it.store || 'the store') + '</a></div>'
@@ -616,7 +708,7 @@ var currentView = 'wishlist';
               '<div class="chips"><span class="chip cat">' + esc(catLabel(itemCat(it))) + '</span>' + (it.added ? '<span class="chip alt">Added by Shahd</span>' : '') + '</div>' +
               (setOf(it) ? '<div>' + setTagHTML(it) + '</div>' : '') +
               (it.variant ? '<div class="variant">' + esc(it.variant) + '</div>' : '') +
-              '<button type="button" class="details-btn detail-open" data-id="' + esc(it.id) + '">View and edit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+              '<button type="button" class="details-btn detail-open" data-id="' + esc(it.id) + '">' + ((managing || isShahd()) ? 'View and edit' : 'View details') + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
               '<div class="cardtools">' +
                 '<button type="button" class="ctool edit" data-id="' + esc(it.id) + '">' + PENCIL + 'Edit</button>' +
                 '<button type="button" class="ctool remove" data-id="' + esc(it.id) + '">' + TRASH + 'Remove</button>' +
@@ -638,6 +730,7 @@ var currentView = 'wishlist';
             var sid = b.getAttribute('data-set');
             if (!sid) return;
             activeSet = sid;
+            showReceived = false;
             activeRange = 'all';
             activeCategory = 'all';
             render();
@@ -663,44 +756,20 @@ var currentView = 'wishlist';
         grid.querySelectorAll('.ctool.remove').forEach(function(b){
           b.addEventListener('click', function(){ removeItem(b.getAttribute('data-id')); });
         });
-        document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+        var emptyEl = document.getElementById('empty');
+        if (list.length){ emptyEl.style.display = 'none'; }
+        else {
+          emptyEl.style.display = 'block';
+          emptyEl.innerHTML = showReceived
+            ? '<strong>Nothing received yet</strong>Tick Received on an item and it will show here.'
+            : '<strong>Nothing matches those filters</strong>Try a different price range or type, or a gift card below.';
+        }
         var noteParts = [];
+        if (showReceived) noteParts.push('Received');
         if (activeSet && SETS[activeSet]) noteParts.push(SETS[activeSet].name);
         if (activeCategory !== 'all') noteParts.push(catLabel(activeCategory));
         if (activeRange !== 'all') noteParts.push(range.label);
         document.getElementById('resultNote').textContent = list.length + (list.length === 1 ? ' item' : ' items') + (noteParts.length ? ' \u00b7 ' + noteParts.join(' \u00b7 ') : ' on the list');
-      }
-
-      function renderReceived(){
-        var sec = document.getElementById('receivedSection');
-        var g = document.getElementById('receivedGrid');
-        if (!sec || !g) return;
-        var list = sorted(items.filter(function(it){ return it.received; }));
-        sec.hidden = list.length === 0;
-        g.innerHTML = '';
-        list.forEach(function(it){
-          var card = document.createElement('article'); card.className = 'card is-clickable'; card.setAttribute('data-card-id', it.id); card.setAttribute('title', 'Tap to view, edit, or restore');
-          var photo = photoHTML(it);
-          card.innerHTML = photo +
-            '<div class="body">' +
-              '<div class="top"><div><h3><button type="button" class="title-btn detail-open" data-id="' + esc(it.id) + '">' + esc(it.name) + '</button></h3><div class="store">' + esc(it.store || '') + '</div></div>' +
-              '<div class="price">' + money(it.price) + ' <small>' + esc(currencyOf(it)) + '</small></div></div>' +
-              '<div class="chips"><span class="chip received-badge">Received</span><span class="chip cat">' + esc(catLabel(itemCat(it))) + '</span></div>' +
-              (it.variant ? '<div class="variant">' + esc(it.variant) + '</div>' : '') +
-              '<button type="button" class="details-btn detail-open" data-id="' + esc(it.id) + '">View, edit, or restore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
-            '</div>';
-          g.appendChild(card);
-        });
-        bindPhotoErrors(g);
-        g.querySelectorAll('.detail-open').forEach(function(b){
-          b.addEventListener('click', function(e){ e.stopPropagation(); openDetail(b.getAttribute('data-id')); });
-        });
-        g.querySelectorAll('.card.is-clickable').forEach(function(cardEl){
-          cardEl.addEventListener('click', function(e){
-            if (e.target.closest('a, .detail-open')) return;
-            openDetail(cardEl.getAttribute('data-card-id'));
-          });
-        });
       }
 
       function renderSpecs(){
@@ -937,6 +1006,90 @@ var currentView = 'wishlist';
         });
       });
       initPhotoChoice(document.querySelector('#addForm [data-photo-choice]'), null);
+
+      /* ---------- autofill: paste a buy link and fill in what the page says ----------
+         Uses the same Microlink preview the photo link uses, so no new
+         service is involved. Only empty fields are filled, so anything she
+         already typed stays as she typed it. The photo comes from the link
+         through the existing photo-link fetch. If the page gives nothing
+         usable, the form says so plainly and she fills it in by hand. */
+      function cleanAutofillTitle(t){
+        t = (t || '').trim();
+        var parts = t.split(' | ');
+        if (parts.length > 1 && parts[0].trim()) return parts[0].trim();
+        parts = t.split(' \u2013 ');
+        if (parts.length > 1 && parts[0].trim()) return parts[0].trim();
+        return t;
+      }
+      function prettyStoreFromHost(host){
+        host = (host || '').replace(/^www\./, '');
+        var first = host.split('.')[0] || host;
+        return first.charAt(0).toUpperCase() + first.slice(1);
+      }
+      function autofillAddForm(){
+        var form = document.getElementById('addForm');
+        var statusEl = document.getElementById('addAutofillStatus');
+        var btn = document.getElementById('addAutofillBtn');
+        var urlInput = form.querySelector('input[name="url"]');
+        var url = urlInput ? urlInput.value.trim() : '';
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        if (!url || url === 'https://'){
+          if (statusEl) statusEl.textContent = 'Paste a link first, then I will fill in what I can.';
+          return;
+        }
+        if (urlInput) urlInput.value = url;
+        if (statusEl) statusEl.textContent = 'Looking up that link...';
+        if (btn) btn.disabled = true;
+        fetch('https://api.microlink.io/?url=' + encodeURIComponent(url))
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            var d = (j && j.data) || {};
+            var filled = 0;
+            var nameInput = form.querySelector('input[name="name"]');
+            if (nameInput && !nameInput.value.trim() && d.title){
+              nameInput.value = cleanAutofillTitle(d.title);
+              filled++;
+            }
+            var storeInput = form.querySelector('input[name="store"]');
+            if (storeInput && !storeInput.value.trim()){
+              var store = d.publisher || '';
+              if (!store){
+                try { store = prettyStoreFromHost(new URL(url).hostname); } catch (e) { store = ''; }
+              }
+              if (store){ storeInput.value = store; filled++; }
+            }
+            var priceInput = form.querySelector('input[name="price"]');
+            var priceNum = null;
+            if (typeof d.price === 'number') priceNum = d.price;
+            else if (typeof d.price === 'string'){
+              var m = d.price.replace(/,/g, '').match(/[\d]+(?:\.\d+)?/);
+              if (m) priceNum = parseFloat(m[0]);
+            }
+            if (priceInput && !priceInput.value.trim() && priceNum != null && isFinite(priceNum)){
+              priceInput.value = priceNum.toFixed(2);
+              filled++;
+            }
+            var pc = form.querySelector('[data-photo-choice]');
+            if (pc){
+              var pi = pc.querySelector('input[name="imgPage"]');
+              var st = photoChoiceState(pc);
+              if (pi && (!pi.value.trim() || pi.value.trim() === st.syncedBuyLink)){
+                pi.value = url;
+                st.syncedBuyLink = url;
+              }
+              fetchLinkPhoto(pc);
+            }
+            if (statusEl) statusEl.textContent = filled > 0
+              ? 'Filled in what I could from that link. Check the fields and fix anything.'
+              : 'Could not get details from that link. Fill in the fields yourself.';
+          })
+          .catch(function(){
+            if (statusEl) statusEl.textContent = 'Could not get details from that link. Fill in the fields yourself.';
+          })
+          .then(function(){ if (btn) btn.disabled = false; });
+      }
+      var addAutofillBtn = document.getElementById('addAutofillBtn');
+      if (addAutofillBtn) addAutofillBtn.addEventListener('click', autofillAddForm);
 
       /* ---------- views: Wishlist, Vibe board, Shahd view ---------- */
       function applyEditable(){
@@ -1408,7 +1561,7 @@ var currentView = 'wishlist';
         try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (err) { return ''; }
       }
       function ghCurrentData(){
-        return { items: items, giftCards: giftCards, foods: foods, sizeBlocks: sizeBlocks, vibeImages: vibeImages, pageText: currentPageText() };
+        return { items: items, giftCards: giftCards, foods: foods, sizeBlocks: sizeBlocks, vibeImages: vibeImages, blockOrder: blockOrder, pageText: currentPageText() };
       }
       function ghDataText(){
         return JSON.stringify(ghCurrentData(), null, 2) + '\n';
@@ -1547,6 +1700,15 @@ var currentView = 'wishlist';
       ghTokenState();
 
       /* ---------- manage mode, view size, specs toggle ---------- */
+      /* Move-block arrows: only shown in Shahd view, and only there do they
+         do anything, so a stray tap in the normal view cannot reorder. */
+      document.addEventListener('click', function(e){
+        var btn = e.target && e.target.closest ? e.target.closest('.move-btn') : null;
+        if (!btn || !isShahd()) return;
+        var wrap = btn.closest('[data-block]');
+        if (!wrap) return;
+        moveBlock(wrap.getAttribute('data-block'), parseInt(btn.getAttribute('data-dir'), 10) || 0);
+      });
       document.getElementById('manageBtn').addEventListener('click', function(){
         managing = !managing;
         this.setAttribute('aria-pressed', managing ? 'true' : 'false');
@@ -1569,7 +1731,6 @@ var currentView = 'wishlist';
       });
 
       render();
-      renderReceived();
       renderSpecs();
       renderGiftCards();
       renderFoods();

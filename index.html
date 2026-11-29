@@ -20,7 +20,7 @@
           <span data-edit="birthday">Birthday · November 19</span>
         </span>
         <h1><span data-edit="titleMain">Shahd's</span> <em data-edit="titleEm">wishlist</em><svg class="spark" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h1>
-        <p class="lede" data-edit="lede">Each item lists the <strong>exact size, colour, and version</strong> I want, prices in CAD, plus a buy link. <strong>Tap any card</strong> to see more and edit it.</p>
+        <p class="lede" data-edit="lede">Each item lists the <strong>exact size, colour, and version</strong> I want, prices in CAD, plus a buy link. <strong>Tap any card</strong> to see more.</p>
       </header>
 
       <nav class="viewnav" aria-label="Choose a view">
@@ -31,7 +31,7 @@
 
       <div class="shahd-bar" id="shahdBar" hidden>
         <h2>Shahd view</h2>
-        <p>This is your editing view. Anything outlined in pink can be tapped and rewritten, including headings, descriptions, sizes, and notes.</p>
+        <p>This is your editing view. Anything outlined in pink can be tapped and rewritten, including headings, descriptions, sizes, and notes. The arrows on each section move it up or down.</p>
         <p class="edit-hint" style="display:block;margin-top:8px;">Edits save as you make them and stay saved in this browser, even after you close the page. With a token saved, they also publish to GitHub on their own a few seconds later, so everyone sees them.</p>
         <div class="bar-btns">
           <button class="btn primary" type="button" id="shahdDoneBtn" style="flex:none;">Done, back to Wishlist</button>
@@ -108,7 +108,12 @@
         </div>
       </div>
 
-      <div class="specs" id="specs" aria-label="Shahd's sizes and specifications">
+      <div class="specs" id="specs" data-block="sizes" aria-label="Shahd's sizes and specifications">
+        <div class="block-move">
+          <span class="bm-label">Move this block</span>
+          <button type="button" class="move-btn" data-dir="-1" aria-label="Move My sizes up">↑ Up</button>
+          <button type="button" class="move-btn" data-dir="1" aria-label="Move My sizes down">↓ Down</button>
+        </div>
         <button class="specs-head" id="specsToggle" type="button" aria-expanded="false" aria-controls="specsBody">
           <span class="t" data-edit="sizesTitle">My sizes</span>
           <span class="sum" data-edit="sizesSummary">Shoes 9 · UGG 10 · Tops M · Bottoms L</span>
@@ -129,7 +134,12 @@
         </div>
       </div>
 
-      <section class="block" id="more-ideas" style="margin-top:34px;">
+      <section class="block" id="more-ideas" data-block="love" style="margin-top:34px;">
+        <div class="block-move">
+          <span class="bm-label">Move this block</span>
+          <button type="button" class="move-btn" data-dir="-1" aria-label="Move Handmade, experiences, and the vibe up">↑ Up</button>
+          <button type="button" class="move-btn" data-dir="1" aria-label="Move Handmade, experiences, and the vibe down">↓ Down</button>
+        </div>
         <h2><span data-edit="loveTitle">Handmade, experiences, and the vibe</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
         <p class="sub" data-edit="loveSub">Start here if you are stuck.</p>
         <div class="love-grid">
@@ -172,7 +182,12 @@
         </div>
       </section>
 
-      <section class="block" id="vibeView" hidden style="margin-top:34px;">
+      <section class="block" id="vibeView" data-block="vibe" hidden style="margin-top:34px;">
+        <div class="block-move">
+          <span class="bm-label">Move this block</span>
+          <button type="button" class="move-btn" data-dir="-1" aria-label="Move Vibe board up">↑ Up</button>
+          <button type="button" class="move-btn" data-dir="1" aria-label="Move Vibe board down">↓ Down</button>
+        </div>
         <h2><span data-edit="vibeBoardTitle">Vibe board</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
         <p class="sub" data-edit="vibeBoardSub">Things I love the look of, even when I do not know where they are from.</p>
         <div class="vibe-grid" id="vibeGrid"></div>
@@ -238,13 +253,12 @@
           Try a different price range or type, or a gift card below.
         </div>
 
-        <section class="block" id="receivedSection" hidden>
-          <h2><span>Received</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
-          <p class="sub">Things I have already been given. They are crossed off the wishlist and kept here, not deleted. Tap one and untick Received to put it back.</p>
-          <div class="grid" id="receivedGrid"></div>
-        </section>
-
-        <section class="block" id="giftcards">
+        <section class="block" id="giftcards" data-block="giftcards">
+          <div class="block-move">
+            <span class="bm-label">Move this block</span>
+            <button type="button" class="move-btn" data-dir="-1" aria-label="Move Gift cards up">↑ Up</button>
+            <button type="button" class="move-btn" data-dir="1" aria-label="Move Gift cards down">↓ Down</button>
+          </div>
           <h2><span data-edit="gcTitle">Gift cards I love</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
           <p class="sub" data-edit="gcSub">Any amount is appreciated.</p>
           <div class="gc-grid" id="gcGrid"></div>
@@ -259,7 +273,12 @@
           </div>
         </section>
 
-        <section class="block" id="little-foods">
+        <section class="block" id="little-foods" data-block="foods">
+          <div class="block-move">
+            <span class="bm-label">Move this block</span>
+            <button type="button" class="move-btn" data-dir="-1" aria-label="Move Little foods up">↑ Up</button>
+            <button type="button" class="move-btn" data-dir="1" aria-label="Move Little foods down">↓ Down</button>
+          </div>
           <h2><span data-edit="foodTitle">Little foods</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
           <p class="sub" data-edit="foodSub">Small treats count as a real gift.</p>
           <div class="food-grid" id="foodGrid"></div>
@@ -274,7 +293,12 @@
           </div>
         </section>
 
-        <section class="block">
+        <section class="block" id="addShare" data-block="panels">
+          <div class="block-move">
+            <span class="bm-label">Move this block</span>
+            <button type="button" class="move-btn" data-dir="-1" aria-label="Move Add and Share up">↑ Up</button>
+            <button type="button" class="move-btn" data-dir="1" aria-label="Move Add and Share down">↓ Down</button>
+          </div>
           <div class="panels">
             <div class="panel">
               <h2><span data-edit="addTitle">Add an item</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
@@ -312,6 +336,8 @@
                   </label>
                 </div>
                 <label class="f">Link to buy it<input name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" /></label>
+                <button type="button" class="btn ghost autofill-btn" id="addAutofillBtn">Fill in from this link</button>
+                <p class="autofill-status" id="addAutofillStatus" role="status"></p>
                 <div class="photo-choice" data-photo-choice>
                   <div class="pc-label">Photo</div>
                   <div class="pc-modes">

@@ -1195,7 +1195,7 @@
     "birthday": "Birthday · November 19",
     "titleMain": "Shahd's",
     "titleEm": "wishlist",
-    "lede": "Each item lists the <strong>exact size, colour, and version</strong> I want, prices in CAD, plus a buy link. <strong>Tap any card</strong> to see more and edit it.",
+    "lede": "Each item lists the <strong>exact size, colour, and version</strong> I want, prices in CAD, plus a buy link. <strong>Tap any card</strong> to see more.",
     "sizesTitle": "My sizes",
     "sizesSummary": "Shoes 9 · UGG 10 · Tops M · Bottoms L",
     "loveTitle": "Handmade, experiences, and the vibe",
@@ -1231,6 +1231,18 @@
       "Prada",
       "Dior",
       "Flower Knows"
+    ]
+  },
+  "blockOrder": {
+    "top": [
+      "sizes",
+      "love",
+      "vibe"
+    ],
+    "main": [
+      "giftcards",
+      "foods",
+      "panels"
     ]
   }
 }

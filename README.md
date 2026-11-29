@@ -68,6 +68,11 @@ The repository is public, because GitHub Pages on the free plan only publishes f
 
 ## Editing the content
 
+- Received items live behind a **Received** tab next to the price tabs. It shows only received items, crossed out and kept, not deleted. The other tabs show only items not yet received. Tick Received in the card panel to move an item there, untick it to put it back.
+- In the Add an item panel, paste a buy link and click **Fill in from this link** to fill in the name, price, store, and photo from that page. It only fills in fields you left blank. If it cannot get details from the link, it says so and you fill them in by hand.
+- In Shahd view, every section has **Up** and **Down** arrows to move it around. The order saves with your other edits and publishes to GitHub the same way. It lives under `blockOrder` in `data.json`.
+- The card panel is read-only in the normal view: it shows the item and a buy link, nothing editable. To change anything, turn on Manage or open Shahd view.
+
 - To change an item, price, or note, edit `data.json` and re-upload it. Keep the same shape for each item: `id`, `category`, `name`, `store`, `price`, `want` (0 to 5), `variant`, `img`, `imgNote`, `url`, `gtk`, `note`, `addedSeq`.
 - An item does not need a photo. Leave `img` empty and set `imgNote` to the note shown in the photo area instead, for example "Any cute mug, pink if they have it". If both are empty, the card shows "No photo yet". A photo link that fails to load falls back to the same note area.
 - When you add or edit an item on the site, the Photo section gives three choices: upload a photo from your device (it is shrunk to at most 1200px wide before it is saved), use a photo from a page link, or show a note instead of a photo. For the page link, paste any page link (it starts filled in with the buy link) and the site pulls the photo that page uses, through the Microlink preview service, which needs no key. If no photo is found, or the preview fails, the item still saves and you can upload a photo or use a note instead. You can switch between the three while editing; what you typed or picked in each one stays put until you save.

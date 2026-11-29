@@ -585,5 +585,20 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .detail-delete-btn:hover{ background:#fbe3ee; }
             .detail-title-received{ text-decoration:line-through; }
       .received-badge{ background:#eef6ee; border-color:#d8ead8; color:#4c6b4e; }
-            #receivedSection .card{ opacity:.85; }
-      #receivedSection .card h3 .title-btn{ text-decoration:line-through; }
+
+      /* Received tab: soft green when selected, like the Received badge */
+      .tab.received-tab[aria-selected="true"]{ background:#eef6ee; border-color:#cfe6cf; color:#4c6b4e; }
+      .tab.received-tab[aria-selected="true"] .count{ color:#6b8f6b; }
+
+      /* Autofill from a link, on the add-item form */
+      .autofill-btn{ width:auto; margin:-4px 0 12px; }
+      .autofill-status{ font-size:.85rem; font-weight:600; color:var(--ink2); margin:0 0 12px; }
+      .autofill-status:empty{ display:none; }
+
+      /* Move blocks up or down, only in Shahd view */
+      .block-move{ display:none; }
+      body.shahd .block-move{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
+      .specs > .block-move{ padding:12px 16px 0; }
+      .block-move .bm-label{ font-size:.78rem; font-weight:700; color:var(--rose); }
+      .move-btn{ font:inherit; font-size:.82rem; font-weight:700; border:1px solid #eec3d6; background:var(--surface-solid); color:#8c3f66; border-radius:999px; padding:5px 12px; cursor:pointer; min-height:2.1rem; }
+      .move-btn:hover{ background:#fbe3ee; }
