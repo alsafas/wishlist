@@ -860,12 +860,13 @@
       "store": "Take Note",
       "price": 42,
       "want": 0,
-      "variant": "A5 · Dot Grid · 120 g/m2",
+      "variant": "Dot Grid · any colour",
       "img": "assets/leuchtturm-bullet-journal.jpg",
       "url": "https://takenotestore.ca/products/leuchtturm-bullet-journal-turquoise-edition2-a5-120-g-m-dot-grid",
       "gtk": "A5 hardcover, dotted, 206 numbered pages, 3 markers, elastic closure, and a pocket. Colour shown is Turquoise; the description also lists Black and Blush.",
       "note": "",
-      "addedSeq": 74
+      "addedSeq": 74,
+      "imgNote": ""
     },
     {
       "id": "aritzia-cozy-sweatpant-black",
