@@ -1099,7 +1099,7 @@
       "url": "https://a.co/d/07WeuvGH",
       "img": "https://m.media-amazon.com/images/G/15/marketing/prime/2022PrimeBrand/Logos/Prime_Logo_RGB_Prime_Blue_MASTER._CB542734715_.png",
       "added": true,
-      "addedSeq": 90,
+      "addedSeq": 1075,
       "gtk": ""
     }
   ],
@@ -1187,6 +1187,11 @@
       "k": "Women’s Tops",
       "v": "Medium/Large",
       "n": "if it’s tight/runs small then large"
+    },
+    {
+      "k": "Bottoms",
+      "v": "Large/XLarge",
+      "n": "mainly for non-stretch pants"
     }
   ],
   "vibeImages": [
