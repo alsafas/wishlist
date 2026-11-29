@@ -1090,6 +1090,21 @@
       "img": "https://kiokii.com/cdn/shop/files/spes-dry-shampoo-150ml-3-stylesspeskiokii-and-7279579.webp?v=1772313328&width=1946",
       "added": true,
       "addedSeq": 1077
+    },
+    {
+      "id": "custom-1795920284189",
+      "name": "BLJ Animal False Eyelash",
+      "store": "Kiokii",
+      "price": 13,
+      "want": 4,
+      "variant": "Evil Beagle DW2",
+      "category": "makeup",
+      "note": "",
+      "imgNote": "",
+      "url": "https://kiokii.com/products/blj-animal-false-eyelash-3-style?variant=51485381493056",
+      "img": "https://kiokii.com/cdn/shop/files/blj-animal-false-eyelash-3-styleblj-cosmeticskiokii-and-1668041.jpg?v=1769552473&width=1946",
+      "added": true,
+      "addedSeq": 1078
     }
   ],
   "giftCards": [
@@ -1191,11 +1206,23 @@
       "note": "Cute, a bit silly, completely my taste. No idea where they are from."
     }
   ],
+  "blockOrder": {
+    "top": [
+      "sizes",
+      "love",
+      "vibe"
+    ],
+    "main": [
+      "giftcards",
+      "foods",
+      "panels"
+    ]
+  },
   "pageText": {
     "birthday": "Birthday · November 19",
     "titleMain": "Shahd's",
     "titleEm": "wishlist",
-    "lede": "Each item lists the <strong>exact size, colour, and version</strong> I want, prices in CAD, plus a buy link. <strong>Tap any card</strong> to see more.",
+    "lede": "Each item lists the <strong>exact size, colour, and version</strong> I want, prices in CAD, plus a buy link. <strong>Tap any card</strong> to see more and edit it.",
     "sizesTitle": "My sizes",
     "sizesSummary": "Shoes 9 · UGG 10 · Tops M · Bottoms L",
     "loveTitle": "Handmade, experiences, and the vibe",
@@ -1231,18 +1258,6 @@
       "Prada",
       "Dior",
       "Flower Knows"
-    ]
-  },
-  "blockOrder": {
-    "top": [
-      "sizes",
-      "love",
-      "vibe"
-    ],
-    "main": [
-      "giftcards",
-      "foods",
-      "panels"
     ]
   }
 }
