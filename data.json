@@ -1075,6 +1075,21 @@
       "added": true,
       "addedSeq": 1076,
       "gtk": ""
+    },
+    {
+      "id": "custom-1795916937926",
+      "name": "Spes Dry Shampoo",
+      "store": "kiokii and",
+      "price": 15,
+      "want": 4,
+      "variant": "Apple Burst",
+      "category": "makeup",
+      "note": "",
+      "imgNote": "",
+      "url": "https://kiokii.com/products/spes-dry-shampoo-150ml-3-styles?variant=51504148840768",
+      "img": "https://kiokii.com/cdn/shop/files/spes-dry-shampoo-150ml-3-stylesspeskiokii-and-7279579.webp?v=1772313328&width=1946",
+      "added": true,
+      "addedSeq": 1077
     }
   ],
   "giftCards": [
