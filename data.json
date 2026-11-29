@@ -1059,6 +1059,21 @@
       "added": true,
       "addedSeq": 1075,
       "gtk": ""
+    },
+    {
+      "id": "custom-1795916685538",
+      "name": "Mellow Hair Claw Clip",
+      "store": "Mellow",
+      "price": 25,
+      "want": 4,
+      "variant": "Classic",
+      "category": "makeup",
+      "note": "",
+      "imgNote": "",
+      "url": "https://wearmello.com/products/mello-clips",
+      "img": "",
+      "added": true,
+      "addedSeq": 1076
     }
   ],
   "giftCards": [
