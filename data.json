@@ -1071,9 +1071,10 @@
       "note": "",
       "imgNote": "",
       "url": "https://wearmello.com/products/mello-clips",
-      "img": "",
+      "img": "https://cdn.shopify.com/s/files/1/0919/6306/4635/files/06-CC-M-BGY-01-v1.jpg?width=1800",
       "added": true,
-      "addedSeq": 1076
+      "addedSeq": 1076,
+      "gtk": ""
     }
   ],
   "giftCards": [
