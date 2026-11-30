@@ -1149,6 +1149,21 @@
       "addedSeq": 1086,
       "received": false,
       "gtk": ""
+    },
+    {
+      "id": "custom-1796031861154",
+      "name": "3D white clay/embossing gel (for nails)",
+      "store": "Sweetienailsupply",
+      "price": 28,
+      "want": 4,
+      "variant": "",
+      "category": "makeup",
+      "note": "",
+      "imgNote": "",
+      "url": "https://sweetienailsupply.com/products/yogo-milk-jam-3d-white-clay-embossing-gel",
+      "img": "https://sweetienailsupply.com/cdn/shop/files/MilkJam01.png?v=1755224139&width=1000",
+      "added": true,
+      "addedSeq": 1087
     }
   ],
   "giftCards": [
