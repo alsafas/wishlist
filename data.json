@@ -1151,6 +1151,21 @@
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91-sGKXd2sL._AC_SL1500_.jpg",
       "added": true,
       "addedSeq": 1082
+    },
+    {
+      "id": "custom-1796011938464",
+      "name": "Nail Drill",
+      "store": "Amazon",
+      "price": 55,
+      "want": 4,
+      "variant": "",
+      "category": "makeup",
+      "note": "",
+      "imgNote": "",
+      "url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91-sGKXd2sL._AC_SL1500_.jpg",
+      "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61nVWtO7fYL._AC_SL1500_.jpg",
+      "added": true,
+      "addedSeq": 1083
     }
   ],
   "giftCards": [
