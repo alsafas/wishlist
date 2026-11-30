@@ -1160,7 +1160,7 @@
       "id": "custom-1796030354051",
       "name": "OLAPLEX No.5FINE Bond Maintenance™ Volumizing Conditioner",
       "store": "chatters.ca",
-      "price": 49.99,
+      "price": 48,
       "want": 4,
       "variant": "FINE",
       "category": "makeup",
@@ -1169,7 +1169,8 @@
       "url": "https://chatters.ca/olaplex-no-5-fine-bond-maintenance-conditioner",
       "img": "https://chatters.ca/media/catalog/product/2/9/298011551-7_1.jpg?optimize=low&fit=bounds&height=265&width=265",
       "added": true,
-      "addedSeq": 1084
+      "addedSeq": 1084,
+      "gtk": ""
     }
   ],
   "giftCards": [
