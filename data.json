@@ -861,16 +861,17 @@
     {
       "id": "skullpanda-tell-me-what-you-want",
       "category": "fun",
-      "name": "POP MART SKULLPANDA Tell Me What You Want Series Figures",
-      "store": "A&C Games",
+      "name": "POP MART SKULLPANDA Figures/Keychains",
+      "store": "popmart",
       "price": 29.99,
-      "want": 0,
+      "want": 4,
       "variant": "1 blind box",
-      "img": "assets/skullpanda-tell-me-what-you-want.jpg",
-      "url": "https://acgamesonline.com/products/pop-mart-skullpanda-tell-me-what-you-want-series-figures-blind-box-1-random-blind-box",
+      "img": "https://prod-global-biz.popmart.com/globalAdmin/1795593944258_0887ef13aba68791e3f6cc353c3e90cd.jpg?x-oss-process=image/resize,w_1600/quality,q_90/format,avif",
+      "url": "https://acgamesohttps://www.popmart.com/ca/collection/2?sortWay=1nline.com/products/pop-mart-skullpanda-tell-me-what-you-want-series-figures-blind-box-1-random-blind-box",
       "gtk": "A SKULLPANDA figure blind-box series, different from the Lazy Panda pendant.",
-      "note": "",
-      "addedSeq": 78
+      "note": "anything skullpanda!! i prefer something i can display on bags and things like keychains but i love the figures too!!",
+      "addedSeq": 78,
+      "imgNote": ""
     },
     {
       "id": "lululemon-align-pants-black",
