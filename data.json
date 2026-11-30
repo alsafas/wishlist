@@ -367,15 +367,16 @@
       "id": "nail-dust-collector",
       "category": "makeup",
       "name": "MelodySusie Pocket-Sized Nail Dust Collector HProA",
-      "store": "CanadaElle",
-      "price": 94.97,
+      "store": "Amazon",
+      "price": 50,
       "want": 0,
-      "variant": "Pocket size",
-      "img": "assets/nail-dust-collector.jpg",
-      "url": "https://canadaelle.ca/products/melodysusie-pocket-sized-nail-dust-collector-hproa-3?variant=53737180397933",
+      "variant": "white! Pocket size",
+      "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71jXSkrb2mL._AC_SL1500_.jpg",
+      "url": "https://a.co/d/0i0o0t63",
       "gtk": "16 cm pocket size, 3 speeds, up to 6000 RPM, 30 disposable filters included, comes in soft pink, lavender, and mint.",
       "note": "",
-      "addedSeq": 27
+      "addedSeq": 27,
+      "imgNote": ""
     },
     {
       "id": "nail-dehydrator-gelish",
