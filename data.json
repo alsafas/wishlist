@@ -379,20 +379,6 @@
       "imgNote": ""
     },
     {
-      "id": "nail-dehydrator-gelish",
-      "category": "makeup",
-      "name": "Gelish pH Bond, 0.5 oz",
-      "store": "Secret Nail Supply",
-      "price": 4.95,
-      "want": 0,
-      "variant": "0.5 oz",
-      "img": "assets/nail-dehydrator-gelish.jpg",
-      "url": "https://www.secretnailsupply.com/products/gelish-soak-off-gel-ph-bond?variant=39833550553206",
-      "gtk": "Dehydrator, used before the primer pen.",
-      "note": "",
-      "addedSeq": 30
-    },
-    {
       "id": "nail-wipes-silkline",
       "category": "makeup",
       "name": "Silkline Lint-Free Nail Wipes, 200 per pack",
