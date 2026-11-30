@@ -1164,6 +1164,21 @@
       "img": "https://sweetienailsupply.com/cdn/shop/files/MilkJam01.png?v=1755224139&width=1000",
       "added": true,
       "addedSeq": 1087
+    },
+    {
+      "id": "custom-1796032370194",
+      "name": "Cafe Latte Khadlaj Perfume",
+      "store": "Amazon",
+      "price": 55,
+      "want": 4,
+      "variant": "",
+      "category": "clothes",
+      "note": "",
+      "imgNote": "",
+      "url": "https://a.co/d/0iWKoIe5",
+      "img": "https://m.media-amazon.com/images/I/81ZCNSvkn+L._AC_SL1500_.jpg",
+      "added": true,
+      "addedSeq": 1088
     }
   ],
   "giftCards": [
