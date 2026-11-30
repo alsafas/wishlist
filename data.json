@@ -671,16 +671,17 @@
     {
       "id": "olaplex-no4-shampoo",
       "category": "makeup",
-      "name": "Olaplex No. 4 Bond Maintenance Shampoo",
+      "name": "Olaplex No. 4 FINE Bond Maintenance Shampoo",
       "store": "Chatters",
       "price": 49,
       "want": 5,
       "variant": "250 mL",
-      "img": "assets/olaplex-no4-shampoo.jpg",
-      "url": "https://chatters.ca/olaplex-no-4-bond-maintenance-shampoo",
+      "img": "https://chatters.ca/media/catalog/product/2/9/298011549-1_1_1.jpg?optimize=low&fit=bounds&height=265&width=265",
+      "url": "https://chatters.ca/olaplex-no-4-fine-bond-maintenance-shampoo?size=17190",
       "gtk": "Standard No. 4 shampoo.",
       "note": "",
-      "addedSeq": 58
+      "addedSeq": 58,
+      "imgNote": ""
     },
     {
       "id": "huda-lip-contour-stain-rosy-mauve",
