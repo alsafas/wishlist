@@ -437,16 +437,17 @@
     {
       "id": "artkal-mini-beads",
       "category": "fun",
-      "name": "MiniMosaic Fuse Bead Kit, 24 Colours, 2.6mm Mini Beads",
+      "name": "Artkal Gray Scale, 2.6mm Mini Beads",
       "store": "MiniMosaic",
       "price": 26.99,
       "want": 0,
-      "variant": "24 colours · 500 beads per colour",
-      "img": "assets/artkal-mini-beads.jpg",
-      "url": "https://minimosaic.art/products/mini-fuse-bead-kit-221-colors?variant=46545133535368",
-      "gtk": "24 colours times 500 beads (12,000 beads) of Artkal 2.6mm mini fuse beads for pixel art. This variant is without iron, so a household iron is needed for fusing. Ships from Toronto.",
+      "variant": "grayscale",
+      "img": "https://www.artkalfusebeads.com/cdn/shop/products/CB1000-gray-artkal-mini-beads-03.jpg?v=1506502561",
+      "url": "https://www.artkalfusebeads.com/products/c-2-6mm-white-gray-black-colors-set-artkal-mini-beads-cb1000-gray",
+      "gtk": "",
       "note": "",
-      "addedSeq": 37
+      "addedSeq": 37,
+      "imgNote": ""
     },
     {
       "id": "nyx-butter-gloss-creme-brulee",
