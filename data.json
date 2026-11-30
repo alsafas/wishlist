@@ -1137,7 +1137,7 @@
       "id": "custom-1796031693143",
       "name": "Peel Off Base Coat",
       "store": "Sweetienailsupply",
-      "price": 25.06,
+      "price": 25,
       "want": 4,
       "variant": "",
       "category": "clothes",
@@ -1146,7 +1146,9 @@
       "url": "https://sweetienailsupply.com/products/jello-jello-peel-off-base-set",
       "img": "https://sweetienailsupply.com/cdn/shop/files/b6ddbf4e72fe41ddc2a26c3c1b5d154f_500x_c3fdde0f-ba34-40d2-9df3-d808699d196a.webp?v=1755216247&width=500",
       "added": true,
-      "addedSeq": 1086
+      "addedSeq": 1086,
+      "received": false,
+      "gtk": ""
     }
   ],
   "giftCards": [
