@@ -79,7 +79,7 @@
       "name": "Tazzelle Platform Slipper",
       "store": "UGG at Browns",
       "price": 180,
-      "want": 5,
+      "want": 4,
       "variant": "Size 10 · Chestnut",
       "img": "assets/tazzelle.webp",
       "url": "https://www.brownsshoes.com/products/ugg-tazzelle-chestnut-women",
@@ -93,7 +93,7 @@
       "name": "Classic Ultra Mini Platform Boots",
       "store": "UGG",
       "price": 195,
-      "want": 5,
+      "want": 4,
       "variant": "Size 10 · Driftwood, White Pepper, or Sand",
       "img": "assets/ultramini.webp",
       "url": "http://urbanoutfitters.com/shop/ugg-classic-ultra-mini-platform-boot?color=020&size=W+9&type=STANDARD&utm_id=6658222765388",
@@ -192,7 +192,7 @@
       "name": "Kayou My Little Pony Trading Card Game Booster Box - Fantasy Wonderland",
       "store": "King Card Canada",
       "price": 65,
-      "want": 2,
+      "want": 0,
       "variant": "20 packs",
       "img": "assets/mlp-trading-cards.jpg",
       "url": "https://kingcard.ca/products/my-little-pony-trading-card-game-booster-box-fantasy-wonderland",
@@ -325,7 +325,7 @@
       "store": "Indigo",
       "price": 28.99,
       "want": 4,
-      "variant": "",
+      "variant": "Hardcover · In stock online",
       "img": "assets/sixth-faction-book.jpg",
       "url": "https://www.indigo.ca/products/the-sixth-faction-4?variant=46695523942610",
       "gtk": "Hardcover, 528 pages. Published Oct 6, 2026.",
@@ -367,16 +367,15 @@
       "id": "nail-dust-collector",
       "category": "makeup",
       "name": "MelodySusie Pocket-Sized Nail Dust Collector HProA",
-      "store": "Amazon",
-      "price": 50,
-      "want": 3,
-      "variant": "white! Pocket size",
-      "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71jXSkrb2mL._AC_SL1500_.jpg",
-      "url": "https://a.co/d/0i0o0t63",
+      "store": "CanadaElle",
+      "price": 94.97,
+      "want": 0,
+      "variant": "Pocket size",
+      "img": "assets/nail-dust-collector.jpg",
+      "url": "https://canadaelle.ca/products/melodysusie-pocket-sized-nail-dust-collector-hproa-3?variant=53737180397933",
       "gtk": "16 cm pocket size, 3 speeds, up to 6000 RPM, 30 disposable filters included, comes in soft pink, lavender, and mint.",
       "note": "",
-      "addedSeq": 27,
-      "imgNote": ""
+      "addedSeq": 27
     },
     {
       "id": "nail-wipes-silkline",
@@ -384,7 +383,7 @@
       "name": "Silkline Lint-Free Nail Wipes, 200 per pack",
       "store": "Secret Nail Supply",
       "price": 5.99,
-      "want": 2,
+      "want": 0,
       "variant": "200 pack",
       "img": "assets/nail-wipes-silkline.jpg",
       "url": "https://www.secretnailsupply.com/products/sl52500c-silkline-lint-free-nail-wipes-200-pkg?variant=39684422729846",
@@ -398,7 +397,7 @@
       "name": "Dixon 3-Way Buffer, 100/180 grit, 10-pack",
       "store": "Swan Beauty",
       "price": 7,
-      "want": 2,
+      "want": 0,
       "variant": "10-pack",
       "img": "assets/nail-buffer-dixon.jpg",
       "url": "https://www.swanbeauty.ca/products/sw-j5z97p56c?variant=54069653569908",
@@ -424,17 +423,16 @@
     {
       "id": "artkal-mini-beads",
       "category": "fun",
-      "name": "Artkal Gray Scale, 2.6mm Mini Beads",
+      "name": "MiniMosaic Fuse Bead Kit, 24 Colours, 2.6mm Mini Beads",
       "store": "MiniMosaic",
       "price": 26.99,
-      "want": 3,
-      "variant": "grayscale",
-      "img": "https://www.artkalfusebeads.com/cdn/shop/products/CB1000-gray-artkal-mini-beads-03.jpg?v=1506502561",
-      "url": "https://www.artkalfusebeads.com/products/c-2-6mm-white-gray-black-colors-set-artkal-mini-beads-cb1000-gray",
-      "gtk": "",
+      "want": 0,
+      "variant": "24 colours · 500 beads per colour",
+      "img": "assets/artkal-mini-beads.jpg",
+      "url": "https://minimosaic.art/products/mini-fuse-bead-kit-221-colors?variant=46545133535368",
+      "gtk": "24 colours times 500 beads (12,000 beads) of Artkal 2.6mm mini fuse beads for pixel art. This variant is without iron, so a household iron is needed for fusing. Ships from Toronto.",
       "note": "",
-      "addedSeq": 37,
-      "imgNote": ""
+      "addedSeq": 37
     },
     {
       "id": "nyx-butter-gloss-creme-brulee",
@@ -457,14 +455,13 @@
       "store": "Shoppers Drug Mart",
       "price": 24,
       "want": 3,
-      "variant": "clear · 25 oz / 740 mL",
+      "variant": "Rose Quartz pink · 25 oz / 740 mL",
       "img": "assets/owala-freesip-25oz-pink.jpg",
       "url": "https://www.shoppersdrugmart.ca/freesip/p/BB_840467311369?variantCode=840467311369",
       "gtk": "Tritan 25 oz / 740 mL, FreeSip spout with straw, leak-proof, BPA-free. Pink (Rose Quartz colourway), pick the pink colour on the Shoppers page.",
       "note": "",
       "addedSeq": 40,
-      "imgNote": "",
-      "received": true
+      "imgNote": ""
     },
     {
       "id": "tooth-gem-kit-butterfly",
@@ -472,7 +469,7 @@
       "name": "Amiri Beauty Bar KissMyTooth DIY Tooth Gem Kit, Butterfly Edition",
       "store": "Amiri Beauty Bar",
       "price": 59.99,
-      "want": 3,
+      "want": 0,
       "variant": "Butterfly Edition",
       "img": "assets/tooth-gem-kit-butterfly.jpg",
       "url": "https://amiribeautybar.ca/products/copkissmytooth-kmt-diy-tooth-gem-kit-butterfly-edition?variant=39425838055520",
@@ -619,7 +616,7 @@
       "name": "GrandeLASH Peptide Lash Enhancing Serum",
       "store": "Sephora Canada",
       "price": 68,
-      "want": 3,
+      "want": 0,
       "variant": "3 mL",
       "img": "assets/grandelash-serum.jpg",
       "url": "https://www.sephora.com/ca/en/product/grandelash-peptide-lash-enhancing-serum-P522522",
@@ -630,30 +627,29 @@
     {
       "id": "olaplex-no4-shampoo",
       "category": "makeup",
-      "name": "Olaplex No. 4 FINE Bond Maintenance Shampoo",
+      "name": "Olaplex No. 4 Bond Maintenance Shampoo",
       "store": "Chatters",
       "price": 49,
-      "want": 4,
+      "want": 0,
       "variant": "250 mL",
-      "img": "https://chatters.ca/media/catalog/product/2/9/298011549-1_1_1.jpg?optimize=low&fit=bounds&height=265&width=265",
-      "url": "https://chatters.ca/olaplex-no-4-fine-bond-maintenance-shampoo?size=17190",
+      "img": "assets/olaplex-no4-shampoo.jpg",
+      "url": "https://chatters.ca/olaplex-no-4-bond-maintenance-shampoo",
       "gtk": "Standard No. 4 shampoo.",
       "note": "",
-      "addedSeq": 58,
-      "imgNote": ""
+      "addedSeq": 58
     },
     {
       "id": "huda-lip-contour-stain-rosy-mauve",
       "category": "makeup",
-      "name": "Huda Beauty Lip Contour Lip Stain, warm brown or mocha!",
+      "name": "Huda Beauty Lip Contour Lip Stain, Rosy Mauve",
       "store": "Sephora Canada",
       "price": 34,
       "want": 3,
-      "variant": "warm brown or mocha",
-      "img": "https://www.sephora.com/productimages/sku/s2870491-main-zoom-1.jpg?imwidth=1224",
+      "variant": "mocha",
+      "img": "assets/huda-lip-contour-stain-rosy-mauve.jpg",
       "url": "https://www.sephora.ca/product/huda-beauty-lip-contour-stain-P516661?skuId=2989218",
       "gtk": "",
-      "note": "any type of neutral/brown colours really",
+      "note": "",
       "addedSeq": 61,
       "imgNote": ""
     },
@@ -678,7 +674,7 @@
       "name": "Creality Ender-PLA Filament, White",
       "store": "Canada Computers",
       "price": 15.99,
-      "want": 2,
+      "want": 0,
       "variant": "White · 1 kg · 1.75 mm",
       "img": "assets/creality-pla-white.jpg",
       "url": "https://www.canadacomputers.com/en/Filaments/250761/creality-ender-pla-3d-printing-filament-1kg-1-75mm-white-Ender-PLA-White.html",
@@ -721,7 +717,7 @@
       "name": "House of Leaves, Second Edition",
       "store": "Northern College Bookstore",
       "price": 42,
-      "want": 3,
+      "want": 2,
       "variant": "Second Edition paperback",
       "img": "assets/house-of-leaves-book.jpg",
       "url": "https://northerncollegebook.bkstr.com/products/house-of-leaves-second-edition-512665-1",
@@ -764,14 +760,13 @@
       "name": "Leuchtturm1917 Bullet Journal Edition 2",
       "store": "Take Note",
       "price": 42,
-      "want": 2,
-      "variant": "Dot Grid · any colour",
+      "want": 0,
+      "variant": "A5 · Dot Grid · 120 g/m2",
       "img": "assets/leuchtturm-bullet-journal.jpg",
       "url": "https://takenotestore.ca/products/leuchtturm-bullet-journal-turquoise-edition2-a5-120-g-m-dot-grid",
       "gtk": "A5 hardcover, dotted, 206 numbered pages, 3 markers, elastic closure, and a pocket. Colour shown is Turquoise; the description also lists Black and Blush.",
       "note": "",
-      "addedSeq": 74,
-      "imgNote": ""
+      "addedSeq": 74
     },
     {
       "id": "aritzia-cozy-sweatpant-black",
@@ -779,8 +774,8 @@
       "name": "Cozy Sweatfleece Perfect Banded Sweatpant",
       "store": "Aritzia Canada",
       "price": 78,
-      "want": 3,
-      "variant": "pink, anything BUT red, ablaze blue, and white",
+      "want": 0,
+      "variant": "gray",
       "img": "assets/aritzia-cozy-sweatpant-black.jpg",
       "url": "https://www.aritzia.com/en/product/cozy-sweatfleece-perfect-banded-sweatpant/123913036.html",
       "gtk": "Mid-rise wide-leg in the signature Cozy Sweatfleece. Black is neutral and goes with everything.",
@@ -806,12 +801,12 @@
       "id": "skullpanda-lazypanda-pendant",
       "category": "fun",
       "name": "SKULLPANDA Lazy Panda Plush Doll Pendant",
-      "store": "popmart",
-      "price": 54.99,
+      "store": "A&C Games",
+      "price": 99.99,
       "want": 4,
       "variant": "Plush pendant · 13.5 cm",
       "img": "assets/skullpanda-lazypanda-pendant.jpg",
-      "url": "https://www.popmart.com/ca/products/3629/skullpanda-lazy-panda-plush-doll-pendant",
+      "url": "https://acgamesonline.com/products/pop-mart-skullpanda-lazy-panda-plush-doll-pendant",
       "gtk": "The Lazy Panda product is this plush pendant with bead chain and keyring, not a figure blind box. POP MART Canada lists the same item at C$54.99, so check there before buying.",
       "note": "",
       "addedSeq": 77,
@@ -820,17 +815,16 @@
     {
       "id": "skullpanda-tell-me-what-you-want",
       "category": "fun",
-      "name": "POP MART SKULLPANDA Figures/Keychains",
-      "store": "popmart",
+      "name": "POP MART SKULLPANDA Tell Me What You Want Series Figures",
+      "store": "A&C Games",
       "price": 29.99,
-      "want": 4,
+      "want": 0,
       "variant": "1 blind box",
-      "img": "https://prod-global-biz.popmart.com/globalAdmin/1795593944258_0887ef13aba68791e3f6cc353c3e90cd.jpg?x-oss-process=image/resize,w_1600/quality,q_90/format,avif",
-      "url": "https://acgamesohttps://www.popmart.com/ca/collection/2?sortWay=1nline.com/products/pop-mart-skullpanda-tell-me-what-you-want-series-figures-blind-box-1-random-blind-box",
+      "img": "assets/skullpanda-tell-me-what-you-want.jpg",
+      "url": "https://acgamesonline.com/products/pop-mart-skullpanda-tell-me-what-you-want-series-figures-blind-box-1-random-blind-box",
       "gtk": "A SKULLPANDA figure blind-box series, different from the Lazy Panda pendant.",
-      "note": "anything skullpanda!! i prefer something i can display on bags and things like keychains but i love the figures too!!",
-      "addedSeq": 78,
-      "imgNote": ""
+      "note": "",
+      "addedSeq": 78
     },
     {
       "id": "lululemon-align-pants-black",
@@ -850,7 +844,7 @@
     {
       "id": "grey-oodie-original",
       "category": "fun",
-      "name": "Oodie, The Oodie Original",
+      "name": "Grey Oodie, The Oodie Original",
       "store": "The Oodie Canada",
       "price": 76.3,
       "want": 3,
@@ -909,13 +903,13 @@
     {
       "id": "peach-riot-blind-box",
       "category": "fun",
-      "name": "POP MART Peach Riot blindboxes/keychains/anything",
-      "store": "popmart",
+      "name": "POP MART Peach Riot: Lil Peach Riot Holiday Mixtape Series Figures",
+      "store": "A&C Games",
       "price": 26.99,
       "want": 3,
       "variant": "1 random blind box",
-      "img": "https://prod-america-res.popmart.com/default/20240419_151407_953150__1200x1200.jpg?x-oss-process=image/resize,w_1600/quality,q_90/format,avif",
-      "url": "https://www.popmart.com/ca/collection/61/peach-riot",
+      "img": "assets/peach-riot-blind-box.jpg",
+      "url": "https://acgamesonline.com/products/pop-mart-peach-riot-lil-peach-riot-holiday-mixtape-series-figures-1-random-blind-box",
       "gtk": "Genuine Peach Riot blind-box figure series, 100% authentic.",
       "note": "",
       "addedSeq": 86,
@@ -967,7 +961,7 @@
     },
     {
       "id": "custom-1795850450202",
-      "name": "Ivy photo printer",
+      "name": "Ivy printer",
       "store": "amazon",
       "price": 99.99,
       "want": 4,
@@ -976,9 +970,9 @@
       "note": "",
       "imgNote": "",
       "url": "https://a.co/d/07WeuvGH",
-      "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71z23EpHafL._AC_SL1500_.jpg",
+      "img": "https://m.media-amazon.com/images/G/15/marketing/prime/2022PrimeBrand/Logos/Prime_Logo_RGB_Prime_Blue_MASTER._CB542734715_.png",
       "added": true,
-      "addedSeq": 1075,
+      "addedSeq": 90,
       "gtk": ""
     },
     {
@@ -994,7 +988,7 @@
       "url": "https://wearmello.com/products/mello-clips",
       "img": "https://cdn.shopify.com/s/files/1/0919/6306/4635/files/06-CC-M-BGY-01-v1.jpg?width=1800",
       "added": true,
-      "addedSeq": 1076,
+      "addedSeq": 1067,
       "gtk": ""
     },
     {
@@ -1010,7 +1004,7 @@
       "url": "https://kiokii.com/products/spes-dry-shampoo-150ml-3-styles?variant=51504148840768",
       "img": "https://kiokii.com/cdn/shop/files/spes-dry-shampoo-150ml-3-stylesspeskiokii-and-7279579.webp?v=1772313328&width=1946",
       "added": true,
-      "addedSeq": 1077
+      "addedSeq": 1068
     },
     {
       "id": "custom-1795920284189",
@@ -1025,7 +1019,7 @@
       "url": "https://kiokii.com/products/blj-animal-false-eyelash-3-style?variant=51485381493056",
       "img": "https://kiokii.com/cdn/shop/files/blj-animal-false-eyelash-3-styleblj-cosmeticskiokii-and-1668041.jpg?v=1769552473&width=1946",
       "added": true,
-      "addedSeq": 1078
+      "addedSeq": 1069
     },
     {
       "id": "custom-1795920407847",
@@ -1040,7 +1034,7 @@
       "url": "https://a.co/d/0jjqsiLO",
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81Wa4I6KCIL._AC_SL1500_.jpg",
       "added": true,
-      "addedSeq": 1079
+      "addedSeq": 1070
     },
     {
       "id": "custom-1795920480915",
@@ -1055,7 +1049,7 @@
       "url": "https://www.amazon.ca/OKAYFOX-Compact-Walking-Treadmill-Handle/dp/B0GSR8KGV8?ref=dlx_black_dg_dcl_B0GSR8KGV8_dt_sl7_c1&pf_rd_r=WTQGQQ2SHEDDGNE4NY9F&pf_rd_p=bc5cebf2-6e2d-464f-987c-e5d667a9f7c1&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D",
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/710R86QLwGL._AC_SL1500_.jpg",
       "added": true,
-      "addedSeq": 1080
+      "addedSeq": 1071
     },
     {
       "id": "custom-1795920737939",
@@ -1070,7 +1064,7 @@
       "url": "https://makeuperaser.com/products/dockside-days-7-day-set",
       "img": "https://makeuperaser.com/cdn/shop/files/ZUDYZT3Q.jpg?v=1779153133&width=1646",
       "added": true,
-      "addedSeq": 1081
+      "addedSeq": 1072
     },
     {
       "id": "custom-1796011539898",
@@ -1085,7 +1079,7 @@
       "url": "https://a.co/d/0dcd4XIU",
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91-sGKXd2sL._AC_SL1500_.jpg",
       "added": true,
-      "addedSeq": 1082
+      "addedSeq": 1073
     },
     {
       "id": "custom-1796011938464",
@@ -1100,7 +1094,7 @@
       "url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91-sGKXd2sL._AC_SL1500_.jpg",
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61nVWtO7fYL._AC_SL1500_.jpg",
       "added": true,
-      "addedSeq": 1083
+      "addedSeq": 1074
     },
     {
       "id": "custom-1796030354051",
@@ -1115,7 +1109,7 @@
       "url": "https://chatters.ca/olaplex-no-5-fine-bond-maintenance-conditioner",
       "img": "https://chatters.ca/media/catalog/product/2/9/298011551-7_1.jpg?optimize=low&fit=bounds&height=265&width=265",
       "added": true,
-      "addedSeq": 1084,
+      "addedSeq": 1075,
       "gtk": ""
     },
     {
@@ -1131,7 +1125,7 @@
       "url": "https://a.co/d/02bNBZvk",
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81Zb1IlSNfL._AC_SL1500_.jpg",
       "added": true,
-      "addedSeq": 1085
+      "addedSeq": 1076
     },
     {
       "id": "custom-1796031693143",
@@ -1146,7 +1140,7 @@
       "url": "https://sweetienailsupply.com/products/jello-jello-peel-off-base-set",
       "img": "https://sweetienailsupply.com/cdn/shop/files/b6ddbf4e72fe41ddc2a26c3c1b5d154f_500x_c3fdde0f-ba34-40d2-9df3-d808699d196a.webp?v=1755216247&width=500",
       "added": true,
-      "addedSeq": 1086,
+      "addedSeq": 1077,
       "received": false,
       "gtk": ""
     },
@@ -1163,7 +1157,7 @@
       "url": "https://sweetienailsupply.com/products/yogo-milk-jam-3d-white-clay-embossing-gel",
       "img": "https://sweetienailsupply.com/cdn/shop/files/MilkJam01.png?v=1755224139&width=1000",
       "added": true,
-      "addedSeq": 1087
+      "addedSeq": 1078
     },
     {
       "id": "custom-1796032370194",
@@ -1178,7 +1172,149 @@
       "url": "https://a.co/d/0iWKoIe5",
       "img": "https://m.media-amazon.com/images/I/81ZCNSvkn+L._AC_SL1500_.jpg",
       "added": true,
-      "addedSeq": 1088
+      "addedSeq": 1079
+    },
+    {
+      "id": "nail-polish-beetles",
+      "category": "makeup",
+      "name": "Beetles Gel Polish 23-Piece Rainbow Gel Nail Kit, 20 colours",
+      "store": "CanadaElle",
+      "price": 55.8,
+      "want": 3,
+      "variant": "20 colours",
+      "img": "assets/nail-polish-beetles.jpg",
+      "url": "https://canadaelle.ca/products/beetles-gel-nail-polish-set-20-colours?variant=53736726036845",
+      "gtk": "20 colours in neon and pearl finishes, no-wipe base coat, glossy and matte top coats, nail art pen, magnet.",
+      "note": "",
+      "addedSeq": 29
+    },
+    {
+      "id": "nail-dehydrator-gelish",
+      "category": "makeup",
+      "name": "Gelish pH Bond, 0.5 oz",
+      "store": "Secret Nail Supply",
+      "price": 4.95,
+      "want": 0,
+      "variant": "0.5 oz",
+      "img": "assets/nail-dehydrator-gelish.jpg",
+      "url": "https://www.secretnailsupply.com/products/gelish-soak-off-gel-ph-bond?variant=39833550553206",
+      "gtk": "Dehydrator, used before the primer pen.",
+      "note": "",
+      "addedSeq": 30
+    },
+    {
+      "id": "kayali-freedom-musk-latte",
+      "category": "makeup",
+      "name": "KAYALI Freedom Musk Latte | 41 Eau de Parfum",
+      "store": "Sephora Canada",
+      "price": 203,
+      "want": 0,
+      "variant": "100 mL",
+      "img": "assets/kayali-freedom-musk-latte.jpg",
+      "url": "https://www.sephora.com/ca/en/product/freedom-musk-latte-41-eau-de-parfum-P524759?skuId=2952901",
+      "gtk": "Bergamot, café latte and chocolate musk, inspired by a first sip of your favourite latte; only a few left.",
+      "note": "",
+      "addedSeq": 45
+    },
+    {
+      "id": "gaqqi-lash-clusters",
+      "category": "makeup",
+      "name": "GAQQI Lash Clusters GQ03 Natural, 168 pcs",
+      "store": "CanadaElle",
+      "price": 51.67,
+      "want": 0,
+      "variant": "GQ03 Natural, 168 pcs",
+      "img": "assets/gaqqi-lash-clusters.jpg",
+      "url": "https://canadaelle.ca/products/gaqqi-lash-clusters-gq03-14mm-168pcs",
+      "gtk": "Natural wispy faux-mink clusters, mixed 10 to 16 mm, C/D curl; same brand as the bond, so the system matches.",
+      "note": "",
+      "addedSeq": 50
+    },
+    {
+      "id": "framar-claw-clips",
+      "category": "makeup",
+      "name": "Framar Claw Clips, Neutrals",
+      "store": "Mat and Max",
+      "price": 15.99,
+      "want": 3,
+      "variant": "i just want more regular sturdy claw clips (mine broke)",
+      "img": "assets/framar-claw-clips.jpg",
+      "url": "https://www.matandmax.com/ca-en/brands/framar/clips/framar-claw-clips-neutrals-4pack.html",
+      "gtk": "Large plain neutral clips, powerful metal spring, interlocking teeth, rubberized grip, made for long/thick hair.",
+      "note": "",
+      "addedSeq": 55,
+      "imgNote": ""
+    },
+    {
+      "id": "num-noms-lipgloss-truck",
+      "category": "fun",
+      "name": "Num Noms Lipgloss Truck Playset",
+      "store": "Walmart Canada",
+      "price": 19,
+      "want": 0,
+      "variant": "Playset",
+      "img": "assets/num-noms-lipgloss-truck.jpg",
+      "url": "https://www.walmart.ca/en/ip/Num-Noms-Lipgloss-Truck-Playset/6000196373474",
+      "gtk": "On sale, list price $49.97. Num Noms lip gloss playset; no standalone Num Noms lip balm is sold separately in Canada, this is the only Num Noms lip product found.",
+      "note": "",
+      "addedSeq": 57
+    },
+    {
+      "id": "fenty-match-stix-amber",
+      "category": "makeup",
+      "name": "Fenty Beauty Match Stix Matte Contour Skinstick, Amber",
+      "store": "Sephora Canada",
+      "price": 45,
+      "want": 0,
+      "variant": "Amber",
+      "img": "assets/fenty-match-stix-amber.jpg",
+      "url": "https://www.sephora.ca/product/match-stix-matte-skinstick-P18975403?skuId=1925577",
+      "gtk": "Cream-to-powder contour stick; Amber is the cool-undertone contour shade for light-to-medium skin.",
+      "note": "",
+      "addedSeq": 60
+    },
+    {
+      "id": "elenco-solder-kit",
+      "category": "fun",
+      "name": "Elenco Learn How To Solder Kit (AK100)",
+      "store": "Hobby Wholesale",
+      "price": 49.99,
+      "want": 0,
+      "variant": "AK100",
+      "img": "assets/elenco-solder-kit.jpg",
+      "url": "https://hobbywholesale.com/toys-games-puzzles/toy-sets/learning-educational-toys/electronic/learn-how-to-solder-kit-eleak100.html",
+      "gtk": "Beginner kit: practise on the board, then assemble a European siren with flashing LEDs. Iron, cutters, and lesson manual included, no experience needed. Needs a 9V battery, not included.",
+      "note": "",
+      "addedSeq": 64
+    },
+    {
+      "id": "domatcha-ceremonial",
+      "category": "food",
+      "name": "DoMatcha Organic Ceremonial Matcha Tea",
+      "store": "Healthy Planet Canada",
+      "price": 41.99,
+      "want": 2,
+      "variant": "30 g",
+      "img": "assets/domatcha-ceremonial.jpg",
+      "url": "https://www.healthyplanetcanada.com/en/domatcha-organic-ceremonial-tea-30g.html",
+      "gtk": "Ceremonial grade, certified organic, stone-ground matcha.",
+      "note": "",
+      "addedSeq": 68
+    },
+    {
+      "id": "custom-1796376191631",
+      "name": "Needoh",
+      "store": "Showcase",
+      "price": 19.99,
+      "want": 4,
+      "variant": "literally ANY needoh",
+      "category": "fun",
+      "note": "",
+      "imgNote": "",
+      "url": "https://ca.shopatshowcase.com/products/nee-doh-nice-cube-squishy-fidget-stress-ball",
+      "img": "https://ca.shopatshowcase.com/cdn/shop/files/nicecube_0005_Layer24.jpg?v=1708629720",
+      "added": true,
+      "addedSeq": 1080
     }
   ],
   "giftCards": [
@@ -1209,10 +1345,6 @@
     {
       "name": "Adidas",
       "use": "love"
-    },
-    {
-      "name": "Value Village",
-      "use": "For thrifting!"
     }
   ],
   "foods": [
@@ -1269,11 +1401,6 @@
       "k": "Women’s Tops",
       "v": "Medium/Large",
       "n": "if it’s tight/runs small then large"
-    },
-    {
-      "k": "Bottoms",
-      "v": "Large/XLarge",
-      "n": "mainly for non-stretch pants"
     }
   ],
   "vibeImages": [
@@ -1323,7 +1450,7 @@
     "vibeBoardSub": "Things I love the look of, even when I do not know where they are from.",
     "manageNote": "Tap a card to edit it, tap hearts to change want level, Remove to take something off. Removals can be undone. For everything else, use Shahd view at the top.",
     "gcTitle": "Gift cards I love",
-    "gcSub": "<br>",
+    "gcSub": "Any amount is appreciated.",
     "foodTitle": "Little foods",
     "foodSub": "Small treats count as a real gift.",
     "addTitle": "Add an item",
