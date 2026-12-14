@@ -618,13 +618,14 @@
       "name": "GrandeLASH Peptide Lash Enhancing Serum",
       "store": "Sephora Canada",
       "price": 68,
-      "want": 0,
+      "want": 3,
       "variant": "3 mL",
       "img": "assets/grandelash-serum.jpg",
       "url": "https://www.sephora.com/ca/en/product/grandelash-peptide-lash-enhancing-serum-P522522",
       "gtk": "Best-known peptide lash serum, prostaglandin-free, ophthalmologist-tested.",
       "note": "",
-      "addedSeq": 56
+      "addedSeq": 56,
+      "imgNote": ""
     },
     {
       "id": "olaplex-no4-shampoo",
