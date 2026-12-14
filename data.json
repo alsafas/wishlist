@@ -1272,6 +1272,21 @@
       "img": "https://epomaker.com/cdn/shop/files/EPOMAKER_G84PRO_03.png?v=1793780949",
       "added": true,
       "addedSeq": 1084
+    },
+    {
+      "id": "custom-1797225987661",
+      "name": "EPOMAKER Split70",
+      "store": "EPOMAKER",
+      "price": 115.99,
+      "want": 4,
+      "variant": "",
+      "category": "clothes",
+      "note": "",
+      "imgNote": "",
+      "url": "https://epomaker.com/products/epomaker-split70",
+      "img": "https://epomaker.com/cdn/shop/files/Split70_IBT.png?v=1793943738",
+      "added": true,
+      "addedSeq": 1085
     }
   ],
   "giftCards": [
