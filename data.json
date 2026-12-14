@@ -791,20 +791,6 @@
       "imgNote": ""
     },
     {
-      "id": "aritzia-bloor-sweater-burgundy",
-      "category": "clothes",
-      "name": "Bare Cashmere Bloor Sweater",
-      "store": "Aritzia Canada",
-      "price": 168,
-      "want": 0,
-      "variant": "Dolcetto Burgundy",
-      "img": "assets/aritzia-bloor-sweater-burgundy.jpg",
-      "url": "https://www.aritzia.com/en/product/bare-cashmere-bloor-sweater/134020066.html",
-      "gtk": "Lightweight 100% cashmere crewneck. Burgundy is fun and sits in my pink and red palette, not green.",
-      "note": "",
-      "addedSeq": 76
-    },
-    {
       "id": "skullpanda-lazypanda-pendant",
       "category": "fun",
       "name": "SKULLPANDA Lazy Panda Plush Doll Pendant",
