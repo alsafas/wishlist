@@ -735,15 +735,16 @@
       "id": "calico-critters-keychain",
       "category": "fun",
       "name": "Calico Critters Snowman Baby Keychain",
-      "store": "Aria Snacks",
-      "price": 80,
+      "store": "idk",
+      "price": 20,
       "want": 0,
-      "variant": "Snowman Baby",
+      "variant": "any",
       "img": "assets/calico-critters-keychain.jpg",
-      "url": "https://www.ariasnacks.ca/products/calico-critters-snowman-baby-keychain",
-      "gtk": "Stock looks conflicting: the page header says Sold out but the variant table says Available, so check before buying.",
+      "url": "",
+      "gtk": "",
       "note": "",
-      "addedSeq": 70
+      "addedSeq": 70,
+      "imgNote": ""
     },
     {
       "id": "blythe-custom-doll",
