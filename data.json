@@ -909,20 +909,6 @@
       "imgNote": ""
     },
     {
-      "id": "pla75-keyboard-kit",
-      "category": "fun",
-      "name": "PLA75 Gasket Mount 75% Hotswap Keyboard Kit",
-      "store": "RNDKBD",
-      "price": 179.99,
-      "want": 0,
-      "variant": "White/Translucent · Bourgeau Hotswap",
-      "img": "assets/pla75-keyboard-kit.jpg",
-      "url": "https://rndkbd.com/products/pla75-r2-group-buy",
-      "gtk": "75% gasket-mount layout, hot-swappable, not black. RGB LED with hexagonal infill diffusion, programmable QMK/VIA, USB-C, clear 3D-printed case, light colour theme. This is a kit (case, PCB, and plate): switches and keycaps are not included. 1-week lead time, and sales on printed products are final.",
-      "note": "",
-      "addedSeq": 87
-    },
-    {
       "id": "custom-heart-star-grillz",
       "category": "makeup",
       "name": "Custom Heart Star 2-Tooth Grillz",
