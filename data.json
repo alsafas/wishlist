@@ -1281,13 +1281,14 @@
       "price": 115.99,
       "want": 4,
       "variant": "",
-      "category": "clothes",
+      "category": "makeup",
       "note": "",
       "imgNote": "",
       "url": "https://epomaker.com/products/epomaker-split70",
       "img": "https://epomaker.com/cdn/shop/files/Split70_IBT.png?v=1793943738",
       "added": true,
-      "addedSeq": 1085
+      "addedSeq": 1085,
+      "gtk": ""
     },
     {
       "id": "custom-1797226071396",
