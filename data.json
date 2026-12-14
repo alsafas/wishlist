@@ -691,17 +691,18 @@
     },
     {
       "id": "sunlu-tpu-grey",
-      "category": "fun",
+      "category": "stationery",
       "name": "SUNLU TPU 95A Filament, Grey",
       "store": "Hobby Wholesale",
       "price": 29.99,
       "want": 2,
-      "variant": "Grey · 1 kg · 1.75 mm",
+      "variant": "not Grey · 1 kg · 1.75 mm",
       "img": "assets/sunlu-tpu-grey.jpg",
       "url": "https://hobbywholesale.com/hobbies/3d-printers-filament/filament/flexible-tpu/tpu-95a-grey-1-75mm-1kg-filament-suntpu95grey.html",
       "gtk": "95A flexible TPU. Black is the same product at the same $29.99.",
       "note": "",
-      "addedSeq": 66
+      "addedSeq": 66,
+      "imgNote": ""
     },
     {
       "id": "just-dance-2025-switch",
