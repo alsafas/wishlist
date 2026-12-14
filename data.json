@@ -676,13 +676,14 @@
       "name": "Creality Ender-PLA Filament, White",
       "store": "Canada Computers",
       "price": 15.99,
-      "want": 0,
+      "want": 2,
       "variant": "White · 1 kg · 1.75 mm",
       "img": "assets/creality-pla-white.jpg",
       "url": "https://www.canadacomputers.com/en/Filaments/250761/creality-ender-pla-3d-printing-filament-1kg-1-75mm-white-Ender-PLA-White.html",
       "gtk": "Standard 1.75 mm, 1 kg white PLA. Black is the same product at the same $15.99, and is my second choice.",
       "note": "",
-      "addedSeq": 65
+      "addedSeq": 65,
+      "imgNote": ""
     },
     {
       "id": "sunlu-tpu-grey",
