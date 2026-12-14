@@ -1149,13 +1149,14 @@
       "price": 55,
       "want": 4,
       "variant": "",
-      "category": "clothes",
+      "category": "makeup",
       "note": "",
       "imgNote": "",
       "url": "https://a.co/d/0iWKoIe5",
       "img": "https://m.media-amazon.com/images/I/81ZCNSvkn+L._AC_SL1500_.jpg",
       "added": true,
-      "addedSeq": 1079
+      "addedSeq": 1079,
+      "gtk": ""
     },
     {
       "id": "nail-dehydrator-gelish",
