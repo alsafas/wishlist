@@ -1284,6 +1284,21 @@
       "img": "https://www.dndgel.com/cdn/shop/files/DIVA-CATEYE-36.jpg?v=1768343930",
       "added": true,
       "addedSeq": 1083
+    },
+    {
+      "id": "custom-1797225675531",
+      "name": "EPOMAKER G84 PRO — 75% Wireless Keyboard, Gasket-Tuned Sound",
+      "store": "EPOMAKER",
+      "price": 90,
+      "want": 4,
+      "variant": "",
+      "category": "home",
+      "note": "",
+      "imgNote": "",
+      "url": "https://epomaker.com/products/epomaker-g84-pro?variant=48980527874356",
+      "img": "https://epomaker.com/cdn/shop/files/EPOMAKER_G84PRO_03.png?v=1793780949",
+      "added": true,
+      "addedSeq": 1084
     }
   ],
   "giftCards": [
