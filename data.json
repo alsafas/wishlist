@@ -192,13 +192,14 @@
       "name": "Kayou My Little Pony Trading Card Game Booster Box - Fantasy Wonderland",
       "store": "King Card Canada",
       "price": 65,
-      "want": 0,
+      "want": 2,
       "variant": "20 packs",
       "img": "assets/mlp-trading-cards.jpg",
       "url": "https://kingcard.ca/products/my-little-pony-trading-card-game-booster-box-fantasy-wonderland",
       "gtk": "20 packs.",
       "note": "",
-      "addedSeq": 17
+      "addedSeq": 17,
+      "imgNote": ""
     },
     {
       "id": "mlp-moon3-pack",
