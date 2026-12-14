@@ -371,12 +371,13 @@
       "store": "CanadaElle",
       "price": 94.97,
       "want": 0,
-      "variant": "Pocket size",
+      "variant": "WHITE GET THE WHITE ONE !",
       "img": "assets/nail-dust-collector.jpg",
       "url": "https://canadaelle.ca/products/melodysusie-pocket-sized-nail-dust-collector-hproa-3?variant=53737180397933",
-      "gtk": "16 cm pocket size, 3 speeds, up to 6000 RPM, 30 disposable filters included, comes in soft pink, lavender, and mint.",
+      "gtk": "u can also get this from amazon",
       "note": "",
-      "addedSeq": 27
+      "addedSeq": 27,
+      "imgNote": ""
     },
     {
       "id": "nail-wipes-silkline",
