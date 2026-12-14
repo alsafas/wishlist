@@ -470,13 +470,14 @@
       "name": "Amiri Beauty Bar KissMyTooth DIY Tooth Gem Kit, Butterfly Edition",
       "store": "Amiri Beauty Bar",
       "price": 59.99,
-      "want": 0,
+      "want": 3,
       "variant": "Butterfly Edition",
       "img": "assets/tooth-gem-kit-butterfly.jpg",
       "url": "https://amiribeautybar.ca/products/copkissmytooth-kmt-diy-tooth-gem-kit-butterfly-edition?variant=39425838055520",
       "gtk": "DIY kit with dental-safe, dentist-approved products: 4 butterfly Swarovski crystals, bonding resin, and a UV LED light keychain. Lasts 2+ weeks with proper aftercare. Toronto studio at 3257 Dundas Street West. Heart Edition also $59.99, and professional application starts at $75 at the same studio.",
       "note": "",
-      "addedSeq": 42
+      "addedSeq": 42,
+      "imgNote": ""
     },
     {
       "id": "bailey-nelson-patti",
