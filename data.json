@@ -1209,7 +1209,7 @@
       "name": "Needoh",
       "store": "Showcase",
       "price": 19.99,
-      "want": 4,
+      "want": 5,
       "variant": "literally ANY needoh",
       "category": "fun",
       "note": "",
@@ -1217,7 +1217,8 @@
       "url": "https://ca.shopatshowcase.com/products/nee-doh-nice-cube-squishy-fidget-stress-ball",
       "img": "https://ca.shopatshowcase.com/cdn/shop/files/nicecube_0005_Layer24.jpg?v=1708629720",
       "added": true,
-      "addedSeq": 1080
+      "addedSeq": 1080,
+      "gtk": ""
     },
     {
       "id": "custom-1796376337876",
