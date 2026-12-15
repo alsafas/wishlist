@@ -1313,6 +1313,21 @@
       "img": "https://www.formeily.com/cdn/shop/files/26082001.jpg?v=1787240648",
       "added": true,
       "addedSeq": 1086
+    },
+    {
+      "id": "custom-1797368047441",
+      "name": "pocket utility bag L baked moca",
+      "store": "SAMO ONDOH",
+      "price": 280,
+      "want": 5,
+      "variant": "baked mocha",
+      "category": "other",
+      "note": "honestly anything samo ondoh i love their bags",
+      "imgNote": "",
+      "url": "https://samoondoh.com/products/pocket-utility-bag-l-baked-moca",
+      "img": "https://samoondoh.com/cdn/shop/files/pocketutilitybagLbakedmoca.jpg?v=1751884845&width=2048",
+      "added": true,
+      "addedSeq": 1087
     }
   ],
   "giftCards": [
