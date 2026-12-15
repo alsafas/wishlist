@@ -442,13 +442,14 @@
       "name": "NYX Professional Makeup Butter Gloss, Crème Brûlée, 8 mL",
       "store": "Real Canadian Superstore",
       "price": 11.99,
-      "want": 3,
+      "want": 2,
       "variant": "Crème Brûlée (BLG05) · 8 mL",
       "img": "assets/nyx-butter-gloss-creme-brulee.jpg",
       "url": "https://www.realcanadiansuperstore.ca/en/Butter%20Gloss,%20Lip%20Gloss,%20Creme%20Brulee%20Creme%20Brulee/p/21272603_EA",
       "gtk": "8 mL, shade Crème Brûlée.",
       "note": "",
-      "addedSeq": 38
+      "addedSeq": 38,
+      "imgNote": ""
     },
     {
       "id": "owala-freesip-25oz-pink",
