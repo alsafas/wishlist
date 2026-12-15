@@ -1225,7 +1225,7 @@
       "name": "Cheese Cube Petroleum Jelly Squishy Fidget Toy (1pc)",
       "store": "Showcase",
       "price": 19.99,
-      "want": 3,
+      "want": 4,
       "variant": "",
       "category": "fun",
       "note": "",
@@ -1233,7 +1233,8 @@
       "url": "https://ca.shopatshowcase.com/products/cheese-cube-slow-rise-squishy-fidget-toy-1pc-order-online-free-shipping-or-shop-in-store",
       "img": "https://ca.shopatshowcase.com/cdn/shop/files/42883_6.jpg?v=1792074025",
       "added": true,
-      "addedSeq": 1081
+      "addedSeq": 1081,
+      "gtk": ""
     },
     {
       "id": "custom-1796376460027",
