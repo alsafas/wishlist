@@ -26,6 +26,9 @@
       <nav class="viewnav" aria-label="Choose a view">
         <button class="viewtab" type="button" data-view="wishlist" aria-selected="true">Wishlist</button>
         <button class="viewtab" type="button" data-view="vibe" aria-selected="false">Vibe board<span class="count" id="vibeCount"></span></button>
+        <button class="viewtab" type="button" data-view="giftcards" aria-selected="false">Gift cards<span class="count" id="gcCount"></span></button>
+        <button class="viewtab" type="button" data-view="foods" aria-selected="false">Little foods<span class="count" id="foodCount"></span></button>
+        <button class="viewtab" type="button" data-view="faves" aria-selected="false">Artists &amp; media<span class="count" id="faveCount"></span></button>
         <button class="viewtab viewtab-shahd" type="button" data-view="shahd" aria-selected="false">Shahd view · Edit everything</button>
       </nav>
 
@@ -70,20 +73,32 @@
           </div>
           <div class="dash-card">
             <h3>Add a gift card</h3>
-            <p>Shows in the Gift cards section, with no price.</p>
+            <p>Shows in the Gift cards tab, with no price.</p>
             <form id="gcAddForm">
               <label class="f">Store name<input name="name" required placeholder="e.g. Indigo" /></label>
               <label class="f">What it is for<input name="use" placeholder="e.g. Books and cute stationery." /></label>
+              <label class="f">Group<input name="group" placeholder="e.g. Clothes &amp; shoes" /></label>
               <button class="btn primary" type="submit">Add gift card</button>
             </form>
           </div>
           <div class="dash-card">
             <h3>Add a little food</h3>
-            <p>Shows in the Little foods section.</p>
+            <p>Shows in the Little foods tab.</p>
             <form id="foodAddForm">
               <label class="f">Name<input name="name" required placeholder="e.g. Macarons" /></label>
               <label class="f">Description<input name="desc" placeholder="Short and sweet." /></label>
+              <label class="f">Group<input name="group" placeholder="e.g. Drinks" /></label>
               <button class="btn primary" type="submit">Add little food</button>
+            </form>
+          </div>
+          <div class="dash-card">
+            <h3>Add an artist or media</h3>
+            <p>Shows in the Artists &amp; media tab, for merch ideas.</p>
+            <form id="faveAddForm">
+              <label class="f">Name<input name="name" required placeholder="e.g. Twenty One Pilots" /></label>
+              <label class="f">Group<input name="group" placeholder="e.g. Artists" /></label>
+              <label class="f">Note<input name="note" placeholder="Short note, optional" /></label>
+              <button class="btn primary" type="submit">Add artist or media</button>
             </form>
           </div>
           <div class="dash-card">
@@ -93,7 +108,7 @@
               <label class="f">Brand name<input name="name" required placeholder="e.g. Coach" /></label>
               <button class="btn primary" type="submit">Add brand</button>
             </form>
-            <p style="margin-top:12px;">Sizes, gift cards, little foods, brands, and vibe captions can all be edited in place on the page below. Items open for editing when you tap their card.</p>
+            <p style="margin-top:12px;">Sizes, gift cards, little foods, artists, brands, and vibe captions can all be edited in place on the page below. Group headings can be rewritten too. Items open for editing when you tap their card.</p>
           </div>
           <div class="dash-card">
             <h3>Add a size block</h3>
@@ -251,48 +266,8 @@
         <div class="grid" id="grid"></div>
         <div class="empty" id="empty">
           <strong>Nothing matches those filters</strong>
-          Try a different price range or type, or a gift card below.
+          Try a different price range or type, or check the Gift cards tab.
         </div>
-
-        <section class="block" id="giftcards" data-block="giftcards">
-          <div class="block-move">
-            <span class="bm-label">Move this block</span>
-            <button type="button" class="move-btn" data-dir="-1" aria-label="Move Gift cards up">↑ Up</button>
-            <button type="button" class="move-btn" data-dir="1" aria-label="Move Gift cards down">↓ Down</button>
-          </div>
-          <h2><span data-edit="gcTitle">Gift cards I love</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
-          <p class="sub" data-edit="gcSub">Any amount is appreciated.</p>
-          <div class="gc-grid" id="gcGrid"></div>
-          <div class="inline-add">
-            <p class="ia-title">Add a gift card</p>
-            <form class="inline-form" id="gcInlineForm">
-              <input name="name" required placeholder="Store name, e.g. Indigo" aria-label="Gift card store name" />
-              <input name="use" placeholder="What it is for (optional)" aria-label="Gift card use" />
-              <button type="submit">Add gift card</button>
-            </form>
-            <p class="edit-hint">Tap the × on any card to remove it. Removals can be undone.</p>
-          </div>
-        </section>
-
-        <section class="block" id="little-foods" data-block="foods">
-          <div class="block-move">
-            <span class="bm-label">Move this block</span>
-            <button type="button" class="move-btn" data-dir="-1" aria-label="Move Little foods up">↑ Up</button>
-            <button type="button" class="move-btn" data-dir="1" aria-label="Move Little foods down">↓ Down</button>
-          </div>
-          <h2><span data-edit="foodTitle">Little foods</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
-          <p class="sub" data-edit="foodSub">Small treats count as a real gift.</p>
-          <div class="food-grid" id="foodGrid"></div>
-          <div class="inline-add">
-            <p class="ia-title">Add a little food</p>
-            <form class="inline-form" id="foodInlineForm">
-              <input name="name" required placeholder="Name, e.g. Macarons" aria-label="Little food name" />
-              <input name="desc" placeholder="Description (optional)" aria-label="Little food description" />
-              <button type="submit">Add little food</button>
-            </form>
-            <p class="edit-hint">Tap the × on any card to remove it. Removals can be undone.</p>
-          </div>
-        </section>
 
         <section class="block" id="addShare" data-block="panels">
           <div class="block-move">
@@ -380,6 +355,55 @@
           </div>
         </section>
       </main>
+
+        <section class="block" id="giftcards" hidden style="margin-top:34px;">
+          <h2><span data-edit="gcTitle">Gift cards I love</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
+          <p class="sub" data-edit="gcSub">Any amount is appreciated.</p>
+          <div id="gcGrid"></div>
+          <div class="inline-add">
+            <p class="ia-title">Add a gift card</p>
+            <form class="inline-form" id="gcInlineForm">
+              <input name="name" required placeholder="Store name, e.g. Indigo" aria-label="Gift card store name" />
+              <input name="use" placeholder="What it is for (optional)" aria-label="Gift card use" />
+              <input name="group" placeholder="Group, e.g. Clothes &amp; shoes (optional)" aria-label="Group (optional)" />
+              <button type="submit">Add gift card</button>
+            </form>
+            <p class="edit-hint">Tap the × on any card to remove it. Removals can be undone.</p>
+          </div>
+        </section>
+
+        <section class="block" id="little-foods" hidden style="margin-top:34px;">
+          <h2><span data-edit="foodTitle">Little foods</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
+          <p class="sub" data-edit="foodSub">Small treats count as a real gift.</p>
+          <div id="foodGrid"></div>
+          <div class="inline-add">
+            <p class="ia-title">Add a little food</p>
+            <form class="inline-form" id="foodInlineForm">
+              <input name="name" required placeholder="Name, e.g. Macarons" aria-label="Little food name" />
+              <input name="desc" placeholder="Description (optional)" aria-label="Little food description" />
+              <input name="group" placeholder="Group, e.g. Drinks (optional)" aria-label="Group (optional)" />
+              <button type="submit">Add little food</button>
+            </form>
+            <p class="edit-hint">Tap the × on any card to remove it. Removals can be undone.</p>
+          </div>
+        </section>
+
+        <section class="block" id="favesView" hidden style="margin-top:34px;">
+          <h2><span data-edit="faveTitle">Artists &amp; media I love</span><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg></h2>
+          <p class="sub" data-edit="faveSub">Merch from any of these makes me happy.</p>
+          <div id="faveGrid"></div>
+          <div class="inline-add">
+            <p class="ia-title">Add an artist or media</p>
+            <form class="inline-form" id="faveInlineForm">
+              <input name="name" required placeholder="Name, e.g. Twenty One Pilots" aria-label="Artist or media name" />
+              <input name="group" placeholder="Group, e.g. Artists (optional)" aria-label="Group (optional)" />
+              <input name="note" placeholder="Note (optional)" aria-label="Note (optional)" />
+              <button type="submit">Add</button>
+            </form>
+            <p class="edit-hint">Tap the × on any card to remove it. Removals can be undone.</p>
+          </div>
+        </section>
+
 
       <footer><svg class="star-inline" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 L58 38 L100 50 L58 62 L50 100 L42 62 L0 50 L42 38 Z"/></svg><span data-edit="footerNote">Prices checked Nov 14, 2026 on Canadian sites; they can change or sell out.</span></footer>
     </div>

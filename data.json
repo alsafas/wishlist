@@ -1439,61 +1439,132 @@
   "giftCards": [
     {
       "name": "Sephora",
-      "use": "Makeup, skincare, nails."
+      "use": "Makeup, skincare, nails.",
+      "group": "Beauty & self care"
     },
     {
       "name": "Garage",
-      "use": "For the UltraFleece set."
+      "use": "For the UltraFleece set.",
+      "group": "Clothes & shoes"
     },
     {
       "name": "Urban Outfitters",
-      "use": "Clothes and cute things."
+      "use": "Clothes and cute things.",
+      "group": "Clothes & shoes"
     },
     {
       "name": "lululemon",
-      "use": "Define Jacket, leggings."
+      "use": "Define Jacket, leggings.",
+      "group": "Clothes & shoes"
     },
     {
       "name": "Nike",
-      "use": "Sneakers, workout basics."
+      "use": "Sneakers, workout basics.",
+      "group": "Clothes & shoes"
     },
     {
       "name": "Chatime",
-      "use": "Boba money."
+      "use": "Boba money.",
+      "group": "Food & drink"
     },
     {
       "name": "Adidas",
-      "use": "love"
+      "use": "love",
+      "group": "Clothes & shoes"
     },
     {
       "name": "Value Village",
-      "use": "thrifting!"
+      "use": "thrifting!",
+      "group": "Clothes & shoes"
     }
   ],
   "foods": [
     {
       "name": "Boba",
-      "desc": "brown sugar, taro milk, etc."
+      "desc": "brown sugar, taro milk, etc.",
+      "group": "Drinks"
     },
     {
       "name": "Sweet little treats",
-      "desc": "Sour patch kids/ peaches, kitkats, cookies and cream hersheys, hazelnut anything"
+      "desc": "Sour patch kids/ peaches, kitkats, cookies and cream hersheys, hazelnut anything",
+      "group": "Sweet treats"
     },
     {
       "name": "Cute snacks",
-      "desc": "Fun or cute packaged snacks."
+      "desc": "Fun or cute packaged snacks.",
+      "group": "Snacks"
     },
     {
       "name": "Something to share",
-      "desc": "A little food to have together."
+      "desc": "A little food to have together.",
+      "group": "To share"
     },
     {
       "name": "Monster Zero Ultra",
-      "desc": "the white can. ultra paradise (green), ultra sunrise (orange), and rehab tea + lemonade are good too"
+      "desc": "the white can. ultra paradise (green), ultra sunrise (orange), and rehab tea + lemonade are good too",
+      "group": "Drinks"
     },
     {
       "name": "Fizzy drinks",
-      "desc": "diet pepsi"
+      "desc": "diet pepsi",
+      "group": "Drinks"
+    }
+  ],
+  "faves": [
+    {
+      "name": "Twenty One Pilots",
+      "group": "Artists",
+      "note": "my favourite band"
+    },
+    {
+      "name": "Glass Animals",
+      "group": "Artists",
+      "note": ""
+    },
+    {
+      "name": "Djo",
+      "group": "Artists",
+      "note": ""
+    },
+    {
+      "name": "Daft Punk",
+      "group": "Artists",
+      "note": ""
+    },
+    {
+      "name": "ADÉLA",
+      "group": "Artists",
+      "note": ""
+    },
+    {
+      "name": "$LAYYYTER",
+      "group": "Artists",
+      "note": ""
+    },
+    {
+      "name": "The Hunger Games",
+      "group": "Stories I love",
+      "note": ""
+    },
+    {
+      "name": "My Little Pony",
+      "group": "Characters & collectibles",
+      "note": ""
+    },
+    {
+      "name": "SKULLPANDA",
+      "group": "Characters & collectibles",
+      "note": ""
+    },
+    {
+      "name": "Peach Riot",
+      "group": "Characters & collectibles",
+      "note": ""
+    },
+    {
+      "name": "Calico Critters",
+      "group": "Characters & collectibles",
+      "note": ""
     }
   ],
   "sizeBlocks": [
@@ -1549,8 +1620,6 @@
       "vibe"
     ],
     "main": [
-      "giftcards",
-      "foods",
       "panels"
     ]
   },

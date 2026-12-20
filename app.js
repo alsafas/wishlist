@@ -35,6 +35,7 @@ fetch('data.json')
     var foods = data.foods;
     var sizeBlocks = data.sizeBlocks;
     var vibeImages = data.vibeImages;
+    var faves = Array.isArray(data.faves) ? data.faves : [];
     /* Page headings, intros, and brand chips live in data.json under
        pageText, so a GitHub save publishes them too. The HTML still
        carries the same defaults, so an older data.json without pageText
@@ -186,10 +187,11 @@ var currentView = 'wishlist';
       /* ---------- block order: the sections in Shahd view can be moved up and down ----------
          Two groups, because the page has two parents for them: the sections
          above the list (sizes, handmade and the vibe, vibe board) live
-         directly under .wrap, and the sections below the list (gift cards,
-         little foods, add and share) live inside main. The order is saved
-         with every other edit, so it publishes to GitHub the same way. */
-      var BLOCK_DEFAULTS = { top:['sizes','love','vibe'], main:['giftcards','foods','panels'] };
+         directly under .wrap, and add and share lives inside main. Gift
+         cards, little foods, and artists & media are their own tabs now,
+         so they are not movable blocks. The order is saved with every
+         other edit, so it publishes to GitHub the same way. */
+      var BLOCK_DEFAULTS = { top:['sizes','love','vibe'], main:['panels'] };
       function normalizeBlockOrder(src){
         var out = {};
         Object.keys(BLOCK_DEFAULTS).forEach(function(g){
@@ -266,7 +268,7 @@ var currentView = 'wishlist';
           var brands = [];
           document.querySelectorAll('#brandChips .chip-name').forEach(function(s){ brands.push(s.textContent.trim()); });
           localStorage.setItem(STORE_KEY, JSON.stringify({
-            items: items, giftCards: giftCards, foods: foods, sizeBlocks: sizeBlocks, vibeImages: vibeImages,
+            items: items, giftCards: giftCards, foods: foods, faves: faves, sizeBlocks: sizeBlocks, vibeImages: vibeImages,
             blockOrder: blockOrder,
             removedSeeded: Object.keys(seededIds).filter(function(id){ return !byId(id); }),
             texts: texts, brands: brands
@@ -276,6 +278,14 @@ var currentView = 'wishlist';
            starts: a few seconds after the last change, the edit publishes
            itself to GitHub. See scheduleGhAutoSave in the GitHub section. */
         scheduleGhAutoSave();
+      }
+      /* A browser copy saved before groups existed has no group labels;
+         borrow them from data.json by name so the tabs stay grouped. */
+      function mergeGroups(saved, seeded){
+        var groupByName = {};
+        (seeded || []).forEach(function(e){ if (e && e.name && e.group) groupByName[e.name] = e.group; });
+        saved.forEach(function(e){ if (e && !e.group && groupByName[e.name]) e.group = groupByName[e.name]; });
+        return saved;
       }
       function loadSaved(){
         var raw = null;
@@ -297,8 +307,9 @@ var currentView = 'wishlist';
           s.items.forEach(function(si){ if (si && si.id && !seededIds[si.id] && si.id !== 'custom-grills-plain-perm-cut') merged.push(si); });
           items = merged;
         }
-        if (Array.isArray(s.giftCards)) giftCards = s.giftCards;
-        if (Array.isArray(s.foods)) foods = s.foods;
+        if (Array.isArray(s.giftCards)) giftCards = mergeGroups(s.giftCards, giftCards);
+        if (Array.isArray(s.foods)) foods = mergeGroups(s.foods, foods);
+        if (Array.isArray(s.faves)) faves = s.faves;
         if (Array.isArray(s.sizeBlocks)) sizeBlocks = s.sizeBlocks;
         if (Array.isArray(s.vibeImages)) vibeImages = s.vibeImages;
         if (s.blockOrder) blockOrder = normalizeBlockOrder(s.blockOrder);
@@ -354,7 +365,7 @@ var currentView = 'wishlist';
       function hideUndo(){ document.getElementById('undoToast').classList.remove('show'); undoState = null; clearTimeout(undoTimer); }
       document.getElementById('undoBtn').addEventListener('click', function(){
         if (undoState) undoState();
-        hideUndo(); render(); renderGiftCards(); renderFoods(); renderVibe(); renderSpecs(); persist();
+        hideUndo(); render(); renderGiftCards(); renderFoods(); renderFaves(); renderVibe(); renderSpecs(); persist();
       });
 
       function removeItem(id){
@@ -374,6 +385,11 @@ var currentView = 'wishlist';
         var removed = foods.splice(idx, 1)[0];
         renderFoods(); persist();
         showUndo('Removed \u201C' + removed.name + '\u201D from Little foods.', function(){ foods.splice(Math.min(idx, foods.length), 0, removed); renderFoods(); });
+      }
+      function removeFave(idx){
+        var removed = faves.splice(idx, 1)[0];
+        renderFaves(); persist();
+        showUndo('Removed \u201C' + removed.name + '\u201D from Artists & media.', function(){ faves.splice(Math.min(idx, faves.length), 0, removed); renderFaves(); });
       }
       function removeSizeBlock(idx){
         var removed = sizeBlocks.splice(idx, 1)[0];
@@ -796,45 +812,123 @@ var currentView = 'wishlist';
         });
       }
 
-      function renderGiftCards(){
-        var g = document.getElementById('gcGrid'); g.innerHTML = '';
-        giftCards.forEach(function(c, idx){
-          var d = document.createElement('div'); d.className = 'gc';
-          d.innerHTML = '<button type="button" class="gc-remove" data-i="' + idx + '" aria-label="Remove ' + esc(c.name) + ' gift card">&times;</button>' +
-            '<div class="name"><span class="dyn-edit" data-gc="' + idx + '" data-field="name">' + esc(c.name) + '</span></div><p><span class="dyn-edit" data-gc="' + idx + '" data-field="use">' + esc(c.use) + '</span></p>';
-          g.appendChild(d);
+      /* ---------- grouped cards: gift cards, little foods, artists & media ----------
+         Each entry can carry a group label, and its tab shows one heading
+         per group in the order groups first appear. Entries with no group
+         collect under More at the end. In Shahd view a heading can be
+         tapped and rewritten, which renames the group everywhere. */
+      function groupedEntries(list){
+        var order = [], byGroup = {};
+        list.forEach(function(entry, idx){
+          var g = (entry.group || '').toString().trim();
+          if (!byGroup[g]){ byGroup[g] = []; order.push(g); }
+          byGroup[g].push({ entry:entry, idx:idx });
         });
-        g.querySelectorAll('.gc-remove').forEach(function(b){
-          b.addEventListener('click', function(){ removeGiftCard(parseInt(b.getAttribute('data-i'), 10)); });
-        });
-        g.querySelectorAll('.dyn-edit').forEach(function(el){
+        order.sort(function(a, b){ return (a === '') - (b === ''); });
+        return order.map(function(g){ return { group:g, rows:byGroup[g] }; });
+      }
+      function bindGroupHeadings(scope, list, rerender){
+        scope.querySelectorAll('.dyn-edit-group').forEach(function(el){
           el.contentEditable = isShahd() ? 'true' : 'false';
           el.addEventListener('blur', function(){
-            var c = giftCards[parseInt(el.getAttribute('data-gc'), 10)];
-            if (c) { c[el.getAttribute('data-field')] = el.textContent.trim(); persist(); }
+            var oldGroup = el.getAttribute('data-group') || '';
+            var newGroup = el.textContent.trim();
+            if (!oldGroup && newGroup === 'More') newGroup = '';
+            if (newGroup === oldGroup){ rerender(); return; }
+            list.forEach(function(entry){
+              if (((entry.group || '').toString().trim()) === oldGroup) entry.group = newGroup;
+            });
+            persist(); rerender();
           });
         });
       }
+      function renderGrouped(containerId, list, gridClass, cardHTML, bindCards){
+        var g = document.getElementById(containerId); if (!g) return; g.innerHTML = '';
+        var groups = groupedEntries(list);
+        var showHeadings = groups.length > 1 || (groups.length === 1 && groups[0].group !== '');
+        groups.forEach(function(gr){
+          if (showHeadings){
+            var h = document.createElement('h3'); h.className = 'group-head';
+            h.innerHTML = '<span class="dyn-edit-group" data-group="' + esc(gr.group) + '">' + esc(gr.group || 'More') + '</span>';
+            g.appendChild(h);
+          }
+          var grid = document.createElement('div'); grid.className = gridClass;
+          gr.rows.forEach(function(row){ grid.appendChild(cardHTML(row.entry, row.idx)); });
+          g.appendChild(grid);
+        });
+        bindCards(g);
+      }
+      function setTabCount(id, n){
+        var c = document.getElementById(id);
+        if (c) c.textContent = n ? String(n) : '';
+      }
+
+      function renderGiftCards(){
+        renderGrouped('gcGrid', giftCards, 'gc-grid', function(c, idx){
+          var d = document.createElement('div'); d.className = 'gc';
+          d.innerHTML = '<button type="button" class="gc-remove" data-i="' + idx + '" aria-label="Remove ' + esc(c.name) + ' gift card">&times;</button>' +
+            '<div class="name"><span class="dyn-edit" data-gc="' + idx + '" data-field="name">' + esc(c.name) + '</span></div><p><span class="dyn-edit" data-gc="' + idx + '" data-field="use">' + esc(c.use) + '</span></p>';
+          return d;
+        }, function(g){
+          g.querySelectorAll('.gc-remove').forEach(function(b){
+            b.addEventListener('click', function(){ removeGiftCard(parseInt(b.getAttribute('data-i'), 10)); });
+          });
+          g.querySelectorAll('.dyn-edit').forEach(function(el){
+            el.contentEditable = isShahd() ? 'true' : 'false';
+            el.addEventListener('blur', function(){
+              var c = giftCards[parseInt(el.getAttribute('data-gc'), 10)];
+              if (c) { c[el.getAttribute('data-field')] = el.textContent.trim(); persist(); }
+            });
+          });
+          bindGroupHeadings(g, giftCards, renderGiftCards);
+        });
+        setTabCount('gcCount', giftCards.length);
+      }
 
       function renderFoods(){
-        var g = document.getElementById('foodGrid'); if (!g) return; g.innerHTML = '';
-        foods.forEach(function(f, idx){
+        renderGrouped('foodGrid', foods, 'food-grid', function(f, idx){
           var d = document.createElement('div'); d.className = 'food-card';
           d.innerHTML = '<button type="button" class="food-remove" data-i="' + idx + '" aria-label="Remove ' + esc(f.name) + '">&times;</button>' +
             '<div class="name"><span class="dyn-edit" data-food="' + idx + '" data-field="name">' + esc(f.name) + '</span></div>' +
             '<p><span class="dyn-edit" data-food="' + idx + '" data-field="desc">' + esc(f.desc) + '</span></p>';
-          g.appendChild(d);
-        });
-        g.querySelectorAll('.food-remove').forEach(function(b){
-          b.addEventListener('click', function(){ removeFood(parseInt(b.getAttribute('data-i'), 10)); });
-        });
-        g.querySelectorAll('.dyn-edit').forEach(function(el){
-          el.contentEditable = isShahd() ? 'true' : 'false';
-          el.addEventListener('blur', function(){
-            var f = foods[parseInt(el.getAttribute('data-food'), 10)];
-            if (f) { f[el.getAttribute('data-field')] = el.textContent.trim(); persist(); }
+          return d;
+        }, function(g){
+          g.querySelectorAll('.food-remove').forEach(function(b){
+            b.addEventListener('click', function(){ removeFood(parseInt(b.getAttribute('data-i'), 10)); });
           });
+          g.querySelectorAll('.dyn-edit').forEach(function(el){
+            el.contentEditable = isShahd() ? 'true' : 'false';
+            el.addEventListener('blur', function(){
+              var f = foods[parseInt(el.getAttribute('data-food'), 10)];
+              if (f) { f[el.getAttribute('data-field')] = el.textContent.trim(); persist(); }
+            });
+          });
+          bindGroupHeadings(g, foods, renderFoods);
         });
+        setTabCount('foodCount', foods.length);
+      }
+
+      function renderFaves(){
+        renderGrouped('faveGrid', faves, 'food-grid', function(f, idx){
+          var d = document.createElement('div'); d.className = 'food-card';
+          d.innerHTML = '<button type="button" class="food-remove" data-i="' + idx + '" aria-label="Remove ' + esc(f.name) + '">&times;</button>' +
+            '<div class="name"><span class="dyn-edit" data-fave="' + idx + '" data-field="name">' + esc(f.name) + '</span></div>' +
+            (f.note ? '<p><span class="dyn-edit" data-fave="' + idx + '" data-field="note">' + esc(f.note) + '</span></p>' : '');
+          return d;
+        }, function(g){
+          g.querySelectorAll('.food-remove').forEach(function(b){
+            b.addEventListener('click', function(){ removeFave(parseInt(b.getAttribute('data-i'), 10)); });
+          });
+          g.querySelectorAll('.dyn-edit').forEach(function(el){
+            el.contentEditable = isShahd() ? 'true' : 'false';
+            el.addEventListener('blur', function(){
+              var f = faves[parseInt(el.getAttribute('data-fave'), 10)];
+              if (f) { f[el.getAttribute('data-field')] = el.textContent.trim(); persist(); }
+            });
+          });
+          bindGroupHeadings(g, faves, renderFaves);
+        });
+        setTabCount('faveCount', faves.length);
       }
 
       /* ---------- Vibe board: fresh pins from Pinterest ----------
@@ -987,6 +1081,11 @@ var currentView = 'wishlist';
         lines.push('');
         lines.push('LITTLE FOODS:');
         foods.forEach(function(f){ lines.push('- ' + f.name + ': ' + f.desc); });
+        lines.push('');
+        lines.push('ARTISTS & MEDIA I LOVE (merch welcome):');
+        groupedEntries(faves).forEach(function(gr){
+          lines.push((gr.group || 'More') + ': ' + gr.rows.map(function(r){ return r.entry.name; }).join(', '));
+        });
         return lines.join('\n');
       }
 
@@ -1023,6 +1122,7 @@ var currentView = 'wishlist';
           '<h2>More than things</h2><p>' + esc(editText('love1title', 'Handmade things, drawings, and art')) + ': ' + esc(editText('love1text', '')) + ' Experiences: ' + esc([editText('exp1', ''), editText('exp2', ''), editText('exp3', ''), editText('exp4', '')].filter(Boolean).join(', ')) + '. Brands: ' + esc(brandNames().join(', ')) + '. The vibe: ' + esc(editText('vibeText', '')) + ' <a href="https://pin.it/2zMBfWgs5">My Pinterest board</a>.</p>' +
           '<h2>Vibe board</h2>' + vibeRows +
           '<h2>' + esc(editText('foodTitle', 'Little foods')) + '</h2>' + foods.map(function(f){ return '<p><b>' + esc(f.name) + ':</b> ' + esc(f.desc) + '</p>'; }).join('') +
+          '<h2>' + esc(editText('faveTitle', 'Artists & media I love')) + '</h2>' + groupedEntries(faves).map(function(gr){ return '<p><b>' + esc(gr.group || 'More') + ':</b> ' + gr.rows.map(function(r){ return esc(r.entry.name); }).join(', ') + '</p>'; }).join('') +
           '</body></html>';
       }
 
@@ -1162,31 +1262,30 @@ var currentView = 'wishlist';
         document.body.classList.toggle('shahd', shahdMode);
         document.querySelectorAll('.viewtab').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-view') === v ? 'true' : 'false'); });
         var bar = document.getElementById('shahdBar'); if (bar) bar.hidden = !shahdMode;
-        var vibeSec = document.getElementById('vibeView');
         var specs = document.getElementById('specs');
         var more = document.getElementById('more-ideas');
         var fb = document.querySelector('.filterbar');
         var mainEl = document.querySelector('main');
-        if (v === 'vibe'){
-          if (vibeSec) vibeSec.hidden = false;
-          if (specs) specs.style.display = 'none';
-          if (more) more.style.display = 'none';
-          if (fb) fb.style.display = 'none';
-          if (mainEl) mainEl.style.display = 'none';
-        } else {
-          if (vibeSec) vibeSec.hidden = (v !== 'shahd');
-          if (specs) specs.style.display = '';
-          if (more) more.style.display = '';
-          if (fb) fb.style.display = '';
-          if (mainEl) mainEl.style.display = '';
-        }
+        /* Tab views (Vibe board, Gift cards, Little foods, Artists &
+           media) each show just their own section. Shahd view shows
+           everything so it can all be edited in place. */
+        var TAB_SECTIONS = { vibe:'vibeView', giftcards:'giftcards', foods:'little-foods', faves:'favesView' };
+        var tabId = TAB_SECTIONS[v] || null;
+        Object.keys(TAB_SECTIONS).forEach(function(k){
+          var sec = document.getElementById(TAB_SECTIONS[k]);
+          if (sec) sec.hidden = !(shahdMode || TAB_SECTIONS[k] === tabId);
+        });
+        if (specs) specs.style.display = tabId ? 'none' : '';
+        if (more) more.style.display = tabId ? 'none' : '';
+        if (fb) fb.style.display = tabId ? 'none' : '';
+        if (mainEl) mainEl.style.display = tabId ? 'none' : '';
         if (shahdMode && !managing){
           managing = true;
           var mb = document.getElementById('manageBtn'); if (mb) mb.setAttribute('aria-pressed', 'true');
           document.body.classList.add('managing');
           render();
         }
-        if (!shahdMode && v !== 'vibe' && managing && currentView === 'wishlist'){
+        if (!shahdMode && v === 'wishlist' && managing){
           /* keep manage state as the visitor left it */
         }
         applyEditable();
@@ -1555,7 +1654,7 @@ var currentView = 'wishlist';
         e.preventDefault();
         var f = new FormData(e.target);
         var name = (f.get('name') || '').toString().trim(); if (!name) return;
-        giftCards.push({ name:name, use:(f.get('use') || '').toString().trim() });
+        giftCards.push({ name:name, use:(f.get('use') || '').toString().trim(), group:(f.get('group') || '').toString().trim() });
         e.target.reset(); renderGiftCards(); persist();
         var gc = document.getElementById('giftcards'); if (gc) gc.scrollIntoView({ behavior:'smooth', block:'start' });
       });
@@ -1563,7 +1662,7 @@ var currentView = 'wishlist';
         e.preventDefault();
         var f = new FormData(e.target);
         var name = (f.get('name') || '').toString().trim(); if (!name) return;
-        foods.push({ name:name, desc:(f.get('desc') || '').toString().trim() });
+        foods.push({ name:name, desc:(f.get('desc') || '').toString().trim(), group:(f.get('group') || '').toString().trim() });
         e.target.reset(); renderFoods(); persist();
         var lf = document.getElementById('little-foods'); if (lf) lf.scrollIntoView({ behavior:'smooth', block:'start' });
       });
@@ -1584,15 +1683,32 @@ var currentView = 'wishlist';
         e.preventDefault();
         var f = new FormData(e.target);
         var name = (f.get('name') || '').toString().trim(); if (!name) return;
-        giftCards.push({ name:name, use:(f.get('use') || '').toString().trim() });
+        giftCards.push({ name:name, use:(f.get('use') || '').toString().trim(), group:(f.get('group') || '').toString().trim() });
         e.target.reset(); renderGiftCards(); applyEditable(); persist();
       });
       document.getElementById('foodInlineForm').addEventListener('submit', function(e){
         e.preventDefault();
         var f = new FormData(e.target);
         var name = (f.get('name') || '').toString().trim(); if (!name) return;
-        foods.push({ name:name, desc:(f.get('desc') || '').toString().trim() });
+        foods.push({ name:name, desc:(f.get('desc') || '').toString().trim(), group:(f.get('group') || '').toString().trim() });
         e.target.reset(); renderFoods(); applyEditable(); persist();
+      });
+      var faveAddForm = document.getElementById('faveAddForm');
+      if (faveAddForm) faveAddForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var f = new FormData(e.target);
+        var name = (f.get('name') || '').toString().trim(); if (!name) return;
+        faves.push({ name:name, group:(f.get('group') || '').toString().trim(), note:(f.get('note') || '').toString().trim() });
+        e.target.reset(); renderFaves(); persist();
+        var fv = document.getElementById('favesView'); if (fv) fv.scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+      var faveInlineForm = document.getElementById('faveInlineForm');
+      if (faveInlineForm) faveInlineForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var f = new FormData(e.target);
+        var name = (f.get('name') || '').toString().trim(); if (!name) return;
+        faves.push({ name:name, group:(f.get('group') || '').toString().trim(), note:(f.get('note') || '').toString().trim() });
+        e.target.reset(); renderFaves(); applyEditable(); persist();
       });
       document.getElementById('brandAddForm').addEventListener('submit', function(e){
         e.preventDefault();
@@ -1623,7 +1739,7 @@ var currentView = 'wishlist';
         try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (err) { return ''; }
       }
       function ghCurrentData(){
-        return { items: items, giftCards: giftCards, foods: foods, sizeBlocks: sizeBlocks, vibeImages: vibeImages, blockOrder: blockOrder, pageText: currentPageText() };
+        return { items: items, giftCards: giftCards, foods: foods, faves: faves, sizeBlocks: sizeBlocks, vibeImages: vibeImages, blockOrder: blockOrder, pageText: currentPageText() };
       }
       function ghDataText(){
         return JSON.stringify(ghCurrentData(), null, 2) + '\n';
@@ -1796,6 +1912,7 @@ var currentView = 'wishlist';
       renderSpecs();
       renderGiftCards();
       renderFoods();
+      renderFaves();
       renderBrands();
       renderVibe();
       loadPinterestPins();

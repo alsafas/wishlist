@@ -375,6 +375,8 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .vibe-pin-tile .vpin{ display:block; }
       .vibe-pin-tile img{ width:100%; height:auto; display:block; background:#f6f1ec; }
       .vibe-pin-note{ color:var(--ink2); font-size:.88rem; margin:-6px 0 14px; }
+      .group-head{ font-family:"Fraunces",serif; font-size:1.18rem; font-weight:600; margin:24px 0 10px; }
+      .group-head:first-child{ margin-top:2px; }
       .vibe-tile .vbody{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; }
       .vibe-tile .vcap{ font-weight:700; font-size:.98rem; line-height:1.3; }
       .vibe-tile .vnote{ font-size:.85rem; color:var(--ink2); margin:0; }
