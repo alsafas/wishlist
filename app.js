@@ -391,8 +391,9 @@ var currentView = 'wishlist';
         for (var i = 0; i < vibeImages.length; i++) if (vibeImages[i].id === id) idx = i;
         if (idx < 0) return;
         var removed = vibeImages.splice(idx, 1)[0];
+        if (vibeOrder){ var oi = vibeOrder.indexOf('saved-' + id); if (oi >= 0) vibeOrder.splice(oi, 1); }
         renderVibe(); persist();
-        showUndo('Removed \u201C' + removed.caption + '\u201D from the Vibe board.', function(){ vibeImages.splice(Math.min(idx, vibeImages.length), 0, removed); renderVibe(); });
+        showUndo('Removed \u201C' + removed.caption + '\u201D from the Vibe board.', function(){ vibeImages.splice(Math.min(idx, vibeImages.length), 0, removed); if (vibeOrder) vibeOrder.unshift('saved-' + removed.id); renderVibe(); });
       }
 
       /* ---------- edit dialog ---------- */
@@ -836,23 +837,82 @@ var currentView = 'wishlist';
         });
       }
 
+      /* ---------- Vibe board: fresh pins from Pinterest ----------
+         The board mixes the saved vibe photos with the newest pins from
+         Shahd's Pinterest board, fetched fresh on every visit and
+         shuffled, so anything she pins shows up here next time the site
+         opens. Pins are display only and never saved into data.json; if
+         the fetch fails, the board shows the saved photos alone. The
+         shuffle happens once per visit so editing a caption does not
+         reshuffle the board under her. */
+      var PIN_BOARD_URL = 'https://widgets.pinterest.com/v3/pidgets/boards/h0ney1911/w-a-n-t/pins/';
+      var pinTiles = null;
+      var vibeOrder = null;
+      function shuffleArr(a){
+        for (var i = a.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function loadPinterestPins(){
+        if (typeof fetch === 'undefined') return;
+        fetch(PIN_BOARD_URL).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+          var pins = d && d.data && d.data.pins;
+          if (!pins || !pins.length) return;
+          var tiles = [];
+          pins.forEach(function(p){
+            var img = p.images && (p.images['564x'] || p.images['236x']);
+            if (!img || !img.url || !p.id) return;
+            tiles.push({ key:'pin-' + p.id, src:img.url, w:img.width || 0, h:img.height || 0,
+              href:'https://www.pinterest.com/pin/' + p.id + '/',
+              alt:(String(p.description || '').trim() || 'Pinterest pin').slice(0, 120) });
+          });
+          if (!tiles.length) return;
+          pinTiles = tiles;
+          vibeOrder = shuffleArr(vibeImages.map(function(v){ return 'saved-' + v.id; })
+            .concat(pinTiles.map(function(p){ return p.key; })));
+          renderVibe();
+        }).catch(function(){ /* Pinterest unreachable: saved photos only */ });
+      }
+
       function renderVibe(){
         var g = document.getElementById('vibeGrid'); if (!g) return; g.innerHTML = '';
-        vibeImages.forEach(function(v){
-          var d = document.createElement('article'); d.className = 'vibe-tile' + (v.src ? '' : ' vibe-note-tile');
-          var photo = v.src
-            ? '<div class="vphoto"><img src="' + esc(v.src) + '" alt="' + esc(v.caption) + '" loading="lazy" /></div>'
-            : '<div class="vphoto vnote-photo"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="caption">' + esc(v.caption) + '</span></div>';
-          var body = v.src
-            ? '<div class="vbody"><div class="vcap"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="caption">' + esc(v.caption) + '</span></div>' +
-              '<p class="vnote"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="note">' + esc(v.note || '') + '</span></p></div>'
-            : '<div class="vbody"><p class="vnote"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="note">' + esc(v.note || '') + '</span></p></div>';
-          d.innerHTML = '<button type="button" class="vremove" data-id="' + esc(v.id) + '" aria-label="Remove ' + esc(v.caption) + '">&times;</button>' +
-            photo + body;
-          g.appendChild(d);
+        var savedById = {};
+        vibeImages.forEach(function(v){ savedById['saved-' + v.id] = v; });
+        var pinByKey = {};
+        (pinTiles || []).forEach(function(p){ pinByKey[p.key] = p; });
+        var keys = vibeOrder || vibeImages.map(function(v){ return 'saved-' + v.id; });
+        var shown = 0;
+        keys.forEach(function(k){
+          var v = savedById[k];
+          if (v){
+            shown++;
+            var d = document.createElement('article'); d.className = 'vibe-tile' + (v.src ? '' : ' vibe-note-tile');
+            var photo = v.src
+              ? '<div class="vphoto"><img src="' + esc(v.src) + '" alt="' + esc(v.caption) + '" loading="lazy" /></div>'
+              : '<div class="vphoto vnote-photo"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="caption">' + esc(v.caption) + '</span></div>';
+            var body = v.src
+              ? '<div class="vbody"><div class="vcap"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="caption">' + esc(v.caption) + '</span></div>' +
+                '<p class="vnote"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="note">' + esc(v.note || '') + '</span></p></div>'
+              : '<div class="vbody"><p class="vnote"><span class="dyn-edit" data-vibe="' + esc(v.id) + '" data-field="note">' + esc(v.note || '') + '</span></p></div>';
+            d.innerHTML = '<button type="button" class="vremove" data-id="' + esc(v.id) + '" aria-label="Remove ' + esc(v.caption) + '">&times;</button>' +
+              photo + body;
+            g.appendChild(d);
+            return;
+          }
+          var p = pinByKey[k];
+          if (!p) return;
+          shown++;
+          var a = document.createElement('article'); a.className = 'vibe-tile vibe-pin-tile';
+          var ratio = (p.w && p.h) ? ' style="aspect-ratio:' + p.w + '/' + p.h + '"' : '';
+          a.innerHTML = '<a class="vpin" href="' + esc(p.href) + '" target="_blank" rel="noopener" aria-label="See this pin on Pinterest">' +
+            '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy"' + ratio + ' /></a>';
+          g.appendChild(a);
         });
-        var c = document.getElementById('vibeCount'); if (c) c.textContent = vibeImages.length ? String(vibeImages.length) : '';
-        var e = document.getElementById('vibeEmpty'); if (e) e.hidden = vibeImages.length > 0;
+        var c = document.getElementById('vibeCount'); if (c) c.textContent = shown ? String(shown) : '';
+        var e = document.getElementById('vibeEmpty'); if (e) e.hidden = shown > 0;
+        var n = document.getElementById('vibePinNote'); if (n) n.hidden = !pinTiles;
         g.querySelectorAll('.vremove').forEach(function(b){
           b.addEventListener('click', function(){ removeVibe(b.getAttribute('data-id')); });
         });
@@ -1460,7 +1520,9 @@ var currentView = 'wishlist';
       }
       function addVibeTile(src, caption, note, formEl, toastEl){
         caption = (caption || '').toString().trim() || 'Untitled vibe photo';
-        vibeImages.push({ id:'vibe-' + Date.now(), src:(src || '').toString().trim(), caption:caption, note:(note || '').toString().trim() });
+        var tile = { id:'vibe-' + Date.now(), src:(src || '').toString().trim(), caption:caption, note:(note || '').toString().trim() };
+        vibeImages.push(tile);
+        if (vibeOrder) vibeOrder.unshift('saved-' + tile.id);
         if (formEl) formEl.reset();
         renderVibe(); applyEditable(); persist();
         if (toastEl){ toastEl.style.display = 'block'; setTimeout(function(){ toastEl.style.display = 'none'; }, 3000); }
@@ -1736,6 +1798,7 @@ var currentView = 'wishlist';
       renderFoods();
       renderBrands();
       renderVibe();
+      loadPinterestPins();
       applyEditable();
   })
   .catch(function (err) {
