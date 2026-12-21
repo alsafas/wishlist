@@ -24,7 +24,7 @@ var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.4
 
 // All wishlist content lives in data.json so it can be edited without touching code.
 // Edits made in the page save to this browser only (localStorage), like the hosted version.
-fetch('data.json')
+fetch('data.json', { cache: 'no-cache' })
   .then(function (response) {
     if (!response.ok) throw new Error('Could not load data.json');
     return response.json();
@@ -248,6 +248,15 @@ var currentView = 'wishlist';
       var STORE_KEY = 'shahd-wishlist-github-v1';
       var seededIds = {};
       items.forEach(function(it){ seededIds[it.id] = true; });
+      var seededNames = { giftCards:{}, foods:{}, faves:{} };
+      giftCards.forEach(function(c){ seededNames.giftCards[c.name] = true; });
+      foods.forEach(function(f){ seededNames.foods[f.name] = true; });
+      faves.forEach(function(f){ seededNames.faves[f.name] = true; });
+      function removedNames(list, seeded){
+        var present = {};
+        list.forEach(function(e){ present[e.name] = true; });
+        return Object.keys(seeded).filter(function(n){ return !present[n]; });
+      }
       /* The current page text: every editable heading and description,
          plus the brand chips, read from the page as it is now. This is
          what the GitHub save and the data.json download publish, so
@@ -271,6 +280,9 @@ var currentView = 'wishlist';
             items: items, giftCards: giftCards, foods: foods, faves: faves, sizeBlocks: sizeBlocks, vibeImages: vibeImages,
             blockOrder: blockOrder,
             removedSeeded: Object.keys(seededIds).filter(function(id){ return !byId(id); }),
+            removedGiftCards: removedNames(giftCards, seededNames.giftCards),
+            removedFoods: removedNames(foods, seededNames.foods),
+            removedFaves: removedNames(faves, seededNames.faves),
             texts: texts, brands: brands
           }));
         } catch (err) { /* storage unavailable in this browser: edits still apply for this visit */ }
@@ -286,6 +298,21 @@ var currentView = 'wishlist';
         (seeded || []).forEach(function(e){ if (e && e.name && e.group) groupByName[e.name] = e.group; });
         saved.forEach(function(e){ if (e && !e.group && groupByName[e.name]) e.group = groupByName[e.name]; });
         return saved;
+      }
+      /* The browser copy wins for edits, but entries added to data.json
+         since it was saved (by Pip, say) still show up, unless she
+         removed them herself. Without this, an old browser copy hides
+         new entries and an auto-save would publish the old list back. */
+      function mergeSeededList(saved, seeded, removed){
+        var out = mergeGroups(saved.slice(), seeded);
+        var present = {};
+        out.forEach(function(e){ if (e && e.name) present[e.name] = true; });
+        var gone = {};
+        (removed || []).forEach(function(n){ gone[n] = true; });
+        (seeded || []).forEach(function(e){
+          if (e && e.name && !present[e.name] && !gone[e.name]) out.push(e);
+        });
+        return out;
       }
       function loadSaved(){
         var raw = null;
@@ -307,9 +334,9 @@ var currentView = 'wishlist';
           s.items.forEach(function(si){ if (si && si.id && !seededIds[si.id] && si.id !== 'custom-grills-plain-perm-cut') merged.push(si); });
           items = merged;
         }
-        if (Array.isArray(s.giftCards)) giftCards = mergeGroups(s.giftCards, giftCards);
-        if (Array.isArray(s.foods)) foods = mergeGroups(s.foods, foods);
-        if (Array.isArray(s.faves)) faves = s.faves;
+        if (Array.isArray(s.giftCards)) giftCards = mergeSeededList(s.giftCards, giftCards, s.removedGiftCards);
+        if (Array.isArray(s.foods)) foods = mergeSeededList(s.foods, foods, s.removedFoods);
+        if (Array.isArray(s.faves)) faves = mergeSeededList(s.faves, faves, s.removedFaves);
         if (Array.isArray(s.sizeBlocks)) sizeBlocks = s.sizeBlocks;
         if (Array.isArray(s.vibeImages)) vibeImages = s.vibeImages;
         if (s.blockOrder) blockOrder = normalizeBlockOrder(s.blockOrder);
