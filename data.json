@@ -354,7 +354,7 @@
       "name": "SUNUV UV LED Nail Lamp SUN 1 (Original) 48W",
       "store": "Level Up Beauty Supply",
       "price": 55,
-      "want": 3,
+      "want": 4,
       "variant": "48W",
       "img": "assets/nail-lamp-sunuv.jpg",
       "url": "https://supply.levelupbeauty.ca/products/sunuv-uv-led-nail-lamp-sun-1?variant=49787643265303",
@@ -900,14 +900,14 @@
     {
       "id": "peach-riot-blind-box",
       "category": "fun",
-      "name": "POP MART Peach Riot: Rise Up Series Figures",
-      "store": "Springer Hobbies",
-      "price": 28.99,
+      "name": "POP MART Peach Riot: Lil Peach Riot Holiday Mixtape Series Figures",
+      "store": "A&C Games",
+      "price": 26.99,
       "want": 3,
-      "variant": "any series, 1 blind box",
-      "img": "https://springerhobbies.com/cdn/shop/files/20231212_141338_664407__1200x1200_4211208e-1fe7-4d86-ad53-4043c34b29a0.jpg?v=1740692695",
-      "url": "https://springerhobbies.com/products/peach-riot-rise-up-series-figure-blind-box?variant=49345234895095",
-      "gtk": "Any Peach Riot blind box series works, not just this one.",
+      "variant": "1 random blind box",
+      "img": "assets/peach-riot-blind-box.jpg",
+      "url": "https://acgamesonline.com/products/pop-mart-peach-riot-lil-peach-riot-holiday-mixtape-series-figures-1-random-blind-box",
+      "gtk": "Genuine Peach Riot blind-box figure series, 100% authentic.",
       "note": "",
       "addedSeq": 86,
       "imgNote": ""
@@ -1498,16 +1498,6 @@
       "name": "Something to share",
       "desc": "A little food to have together.",
       "group": "To share"
-    },
-    {
-      "name": "Monster Zero Ultra",
-      "desc": "the white can. ultra paradise (green), ultra sunrise (orange), and rehab tea + lemonade are good too",
-      "group": "Drinks"
-    },
-    {
-      "name": "Fizzy drinks",
-      "desc": "diet pepsi",
-      "group": "Drinks"
     }
   ],
   "faves": [
@@ -1649,14 +1639,16 @@
     "vibeBoardTitle": "Vibe board",
     "vibeBoardSub": "Things I love the look of, even when I do not know where they are from.",
     "manageNote": "Tap a card to edit it, tap hearts to change want level, Remove to take something off. Removals can be undone. For everything else, use Shahd view at the top.",
-    "gcTitle": "Gift cards I love",
-    "gcSub": "Any amount is appreciated.",
-    "foodTitle": "Little foods",
-    "foodSub": "Small treats count as a real gift.",
     "addTitle": "Add an item",
     "addSub": "Add it here and it shows in the list right away.",
     "shareTitle": "Share this wishlist",
     "shareSub": "Send the list in whatever form suits them.",
+    "gcTitle": "Gift cards I love",
+    "gcSub": "Any amount is appreciated.",
+    "foodTitle": "Little foods",
+    "foodSub": "Small treats count as a real gift.",
+    "faveTitle": "Artists &amp; media I love",
+    "faveSub": "Merch from any of these makes me happy.",
     "footerNote": "Prices checked Nov 14, 2026 on Canadian sites; they can change or sell out.",
     "brands": [
       "Vivienne Westwood",
