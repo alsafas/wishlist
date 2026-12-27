@@ -1476,6 +1476,21 @@
       "name": "Value Village",
       "use": "thrifting!",
       "group": "Clothes & shoes"
+    },
+    {
+      "name": "Hollister",
+      "use": "Clothes I like in store.",
+      "group": "Clothes & shoes"
+    },
+    {
+      "name": "MUJI",
+      "use": "Stationery and cute home things.",
+      "group": "Cute things"
+    },
+    {
+      "name": "POP MART",
+      "use": "Blind boxes, no Christmas ones.",
+      "group": "Cute things"
     }
   ],
   "foods": [
