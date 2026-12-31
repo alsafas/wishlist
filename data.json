@@ -80,12 +80,13 @@
       "store": "UGG at Browns",
       "price": 180,
       "want": 5,
-      "variant": "Size 10 · Chestnut",
+      "variant": "Size 10 · Chestnut -GET GIFT RECIEPT for size",
       "img": "assets/tazzelle.webp",
       "url": "https://www.brownsshoes.com/products/ugg-tazzelle-chestnut-women",
       "gtk": "Size 10.",
       "note": "Chestnut.",
-      "addedSeq": 5
+      "addedSeq": 5,
+      "imgNote": ""
     },
     {
       "id": "ultramini",
