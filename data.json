@@ -95,12 +95,13 @@
       "store": "UGG",
       "price": 195,
       "want": 5,
-      "variant": "Size 10 · Driftwood, White Pepper, or Sand",
+      "variant": "Size 10 · Driftwood, White Pepper, or Sand - GET GIFT RECIEPT FOR SIZE",
       "img": "assets/ultramini.webp",
       "url": "http://urbanoutfitters.com/shop/ugg-classic-ultra-mini-platform-boot?color=020&size=W+9&type=STANDARD&utm_id=6658222765388",
       "gtk": "Driftwood / White Pepper is one combined colourway. Size 10.",
       "note": "Driftwood / White Pepper or Sand.",
-      "addedSeq": 6
+      "addedSeq": 6,
+      "imgNote": ""
     },
     {
       "id": "djungelskog",
